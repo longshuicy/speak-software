@@ -1,0 +1,127 @@
+{
+  "guided": {
+    "intro": "You are planning a small internal tool with a developer. Choose the reply that shows you understood and asks something useful.",
+    "startId": "t1",
+    "turns": [
+      {
+        "id": "t1",
+        "speaker": "Developer",
+        "message": "A frontend-only application can meet your needs initially.",
+        "nextId": "t2",
+        "choices": [
+          { "id": "a", "text": "So the application can run entirely in the browser?", "accepted": true, "feedback": "Good paraphrase. Frontend-only means no backend is involved yet: it runs in the browser." },
+          { "id": "b", "text": "Which database language will you use?", "accepted": false, "feedback": "A frontend-only app usually has no database yet, and a database is not a language. Try paraphrasing what \"frontend-only\" means." }
+        ]
+      },
+      {
+        "id": "t2",
+        "speaker": "Developer",
+        "message": "Shared saved records may require a backend and persistent storage.",
+        "nextId": "t3",
+        "choices": [
+          { "id": "a", "text": "Can GitHub replace Python?", "accepted": false, "feedback": "GitHub hosts code and Python is a language; neither replaces the other. Ask about the new requirement instead: storage." },
+          { "id": "b", "text": "Where would the shared records be stored?", "accepted": true, "feedback": "Exactly the right question: it asks about persistent storage, which affects cost, privacy and complexity." }
+        ]
+      },
+      {
+        "id": "t3",
+        "speaker": "Developer",
+        "message": "The backend can expose an API and use PostgreSQL.",
+        "nextId": "t4",
+        "choices": [
+          { "id": "a", "text": "What information can users retrieve through the API?", "accepted": true, "feedback": "Good: you recognized the API as the interface and asked what it will offer." },
+          { "id": "b", "text": "Is PostgreSQL the frontend?", "accepted": false, "feedback": "PostgreSQL is a database used by the backend. Ask what the API will let users do." }
+        ]
+      },
+      {
+        "id": "t4",
+        "speaker": "Developer",
+        "message": "The code is now in a GitHub repository.",
+        "choices": [
+          { "id": "a", "text": "Great, everyone can use it.", "accepted": false, "feedback": "A repository holds source code. People can use the app only after it is deployed." },
+          { "id": "b", "text": "Is it deployed, or is only the source code available?", "accepted": true, "feedback": "Well spotted: code in a repository is not necessarily a running application." }
+        ]
+      }
+    ]
+  },
+  "openEnded": {
+    "scenario": "We could use an existing LLM through an API rather than hosting our own model. The application would retrieve documents and supply relevant information as context.",
+    "exampleQuestions": [
+      "So we would send requests to a model provider instead of running a model ourselves?",
+      "Where are the documents stored?",
+      "Are our documents sent to the model provider? What does that mean for privacy?",
+      "How does the application decide which information is relevant?",
+      "Would the model be trained on our documents, or only receive them as context?",
+      "Is there a simpler option, such as a search page without AI?"
+    ],
+    "partnerInstructions": [
+      "Partner A paraphrases the developer's proposal in their own words.",
+      "Partner A asks two follow-up questions.",
+      "Partner B answers as the developer, using the topic vocabulary.",
+      "Switch roles and repeat with a new question."
+    ],
+    "selfCheck": [
+      "I paraphrased the proposal accurately.",
+      "I used at least two technical terms correctly.",
+      "I asked a question that could change a decision.",
+      "I noticed something unfamiliar or unnecessary."
+    ]
+  },
+  "aiReply": {
+    "message": "I've scaffolded a React frontend with a FastAPI backend. The application currently uses an in-memory data store. Would you like me to add PostgreSQL for persistence?",
+    "questions": [
+      {
+        "id": "built",
+        "prompt": "What has the AI built?",
+        "options": [
+          { "id": "a", "label": "A frontend using the React library and a backend using the FastAPI framework" },
+          { "id": "b", "label": "A database and a cloud deployment" },
+          { "id": "c", "label": "A new AI model" }
+        ],
+        "accepted": ["a"],
+        "explanation": "React builds the interface (frontend); FastAPI is a Python framework for the backend. Nothing has been deployed."
+      },
+      {
+        "id": "restart",
+        "prompt": "What happens to the data if the application restarts?",
+        "options": [
+          { "id": "a", "label": "It is kept in PostgreSQL." },
+          { "id": "b", "label": "It is lost, because it is only kept in memory." },
+          { "id": "c", "label": "It is saved to GitHub automatically." }
+        ],
+        "accepted": ["b"],
+        "explanation": "\"In-memory\" means the data lives only while the program runs. Persistence means it survives a restart."
+      },
+      {
+        "id": "suggest",
+        "prompt": "What is the AI suggesting?",
+        "options": [
+          { "id": "a", "label": "Replacing React with PostgreSQL" },
+          { "id": "b", "label": "Adding a database so data survives restarts" },
+          { "id": "c", "label": "Deploying the app to the cloud" }
+        ],
+        "accepted": ["b"],
+        "explanation": "PostgreSQL is a database; adding it gives persistence."
+      }
+    ],
+    "replyExamples": [
+      "Yes, please add PostgreSQL. Where will the database run, and who can access it?",
+      "Not yet. It's a prototype, so losing test data is fine. What would change if we add it later?",
+      "Is there a simpler option for persistence, such as SQLite, while only I use it?"
+    ]
+  },
+  "survival": [
+    { "situation": "An unfamiliar technology is mentioned", "phrase": "What kind of technology is that?" },
+    { "situation": "Several components are proposed", "phrase": "What role does each component play, and how do they connect?" },
+    { "situation": "You are worried about data", "phrase": "Where does the data live? Does it persist?" },
+    { "situation": "Someone says it is ready", "phrase": "Is it running locally, or is it deployed?" },
+    { "situation": "AI is involved", "phrase": "Which model powers this, and what context does it receive?" },
+    { "situation": "It sounds complicated", "phrase": "Is there a simpler alternative?" },
+    { "situation": "You are lost", "phrase": "Can you show me a diagram, without code?" }
+  ],
+  "exit": [
+    { "id": "relationship", "label": "One relationship you can now explain", "placeholder": "e.g. A library is called by my code; a framework calls my code." },
+    { "id": "sentence", "label": "One original technical sentence", "placeholder": "e.g. The frontend retrieves bookings from the backend via an API." },
+    { "id": "question", "label": "One clarification question you would ask", "placeholder": "e.g. Is this deployed, or only in the repository?" }
+  ]
+}

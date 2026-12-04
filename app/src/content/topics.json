@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tech",
+    "number": 1,
+    "title": "Technology fundamentals",
+    "goal": "Identify what kind of technology something is.",
+    "conceptIds": ["application", "language", "library", "framework"],
+    "patternIds": ["tech-type", "tech-built", "tech-uses"],
+    "quickExerciseIds": ["q-tech-classify", "q-tech-relate"]
+  },
+  {
+    "id": "ai",
+    "number": 2,
+    "title": "AI fundamentals",
+    "goal": "Separate the underlying model from the product and its capabilities.",
+    "conceptIds": ["model", "assistant", "agent", "context"],
+    "patternIds": ["ai-powered", "ai-uses", "ai-context"],
+    "quickExerciseIds": ["q-ai-claude", "q-ai-pdf"]
+  },
+  {
+    "id": "arch",
+    "number": 3,
+    "title": "Software architecture",
+    "goal": "Understand the major parts of a typical web application.",
+    "conceptIds": ["frontend", "backend", "api", "database"],
+    "patternIds": ["arch-via", "arch-stores", "arch-retrieves"],
+    "quickExerciseIds": ["q-arch-calculator", "q-arch-library"]
+  },
+  {
+    "id": "deploy",
+    "number": 4,
+    "title": "Development & deployment",
+    "goal": "Understand how software is maintained and made available.",
+    "conceptIds": ["repository", "version-control", "cloud", "deployment"],
+    "patternIds": ["dep-maintained", "dep-runs", "dep-deployed"],
+    "quickExerciseIds": ["q-dep-git", "q-dep-share"]
+  }
+]

@@ -1,0 +1,3726 @@
+{
+  "intro": "You've learned to speak software. Now speak to AI: full sentences, not search keywords. Replies are written in advance; nothing is sent.",
+  "roles": [
+    {
+      "id": "admin",
+      "label": "Department admin",
+      "available": true
+    },
+    {
+      "id": "analyst",
+      "label": "Analyst",
+      "available": true
+    },
+    {
+      "id": "pm",
+      "label": "Project manager",
+      "available": true
+    },
+    {
+      "id": "researcher",
+      "label": "Researcher",
+      "available": true
+    },
+    {
+      "id": "hr",
+      "label": "HR",
+      "available": true
+    },
+    {
+      "id": "designer",
+      "label": "Designer",
+      "available": true
+    }
+  ],
+  "buckets": {
+    "can-do": "AI can do it",
+    "can-help": "AI can help",
+    "not-yet": "Not yet",
+    "shouldnt": "Keep it yours"
+  },
+  "pattern": "Who + Situation + Context + Request",
+  "slotLabels": {
+    "who": "Who",
+    "situation": "Situation",
+    "context": "Context",
+    "request": "Request"
+  },
+  "throwBackIntro": "Which survival expression helps here?",
+  "phraseLabel": "New survival expression",
+  "realTry": "Try it in your organization's approved assistant, with made-up or sample data:",
+  "outcomes": [
+    {
+      "id": "yes",
+      "label": "It worked",
+      "feedback": "Next time, skip the search tab and ask first."
+    },
+    {
+      "id": "partly",
+      "label": "Kind of",
+      "feedback": "Normal. Throw it back: \"What do you need from me?\""
+    },
+    {
+      "id": "no",
+      "label": "Not really",
+      "feedback": "Did it have your context? Without it, AI can only guess."
+    }
+  ],
+  "phrasebook": [
+    {
+      "situation": "Before it answers",
+      "phrase": "Ask me 3 questions before you answer."
+    },
+    {
+      "situation": "The reply is generic",
+      "phrase": "What do you need from me to answer this well?"
+    },
+    {
+      "situation": "You don't know what to ask",
+      "phrase": "I'm not sure what to ask. Interview me about my problem."
+    },
+    {
+      "situation": "A term is unfamiliar",
+      "phrase": "Explain that in terms of my job as a [role]."
+    },
+    {
+      "situation": "It feels too complicated",
+      "phrase": "Is there a simpler way?"
+    },
+    {
+      "situation": "You need to check it",
+      "phrase": "What did you assume, and what should I verify?"
+    }
+  ],
+  "missions": [
+    {
+      "id": "admin-meals",
+      "role": "admin",
+      "time": "9:05",
+      "from": "Priya, Biology",
+      "subject": "Meals in Lisbon?",
+      "body": "Hi! I'm going to a conference in Lisbon next month. What can I claim for meals, and do I need to keep receipts? Thanks!",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It drafts a clear reply fast, if you give it your policy. You check it before sending.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "international travel meal reimbursement receipts",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "expert",
+              "text": "You are a world-class expert.",
+              "wrong": "Flattery isn't information. Tell it who you are, so it pitches the reply right."
+            },
+            {
+              "id": "admin",
+              "text": "I'm a department admin."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "reply",
+              "text": "A colleague asked what she can claim for meals on a conference trip to Lisbon, and whether she needs receipts."
+            },
+            {
+              "id": "keywords",
+              "text": "international travel meal reimbursement receipts",
+              "wrong": "That's keyword-speak, the language of search. AI understands full sentences."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It can't know your organization's policy. Without it, you'd get a search-style answer: \"It depends on your organization…\""
+            },
+            {
+              "id": "policy",
+              "text": "Here's our travel policy on meals: [paste section 4.2]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "draft",
+              "text": "Draft a short reply I can send her."
+            },
+            {
+              "id": "info",
+              "text": "Tell me about meal policies.",
+              "wrong": "That asks for a lecture, not what you need. Name the result: a reply you can send."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Hi Priya, good news: you don't need meal receipts. For international trips you get a daily allowance (per diem) for Lisbon. Two things to know: your first and last travel days are paid at 75%, and any meals the conference provides are taken off. Submit your claim within 30 days of getting back.",
+      "firstNote": "Specific, because you gave it the policy. But is it right for Priya? Throw it back to the AI.",
+      "moves": [
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for it.",
+          "correct": false,
+          "note": "That's the old habit. Keep the conversation going and throw the question back."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: who's reading this?",
+          "note": "Good: the AI works out what's missing and asks you."
+        },
+        {
+          "id": "simpler",
+          "phrase": "Say it more simply.",
+          "correct": false,
+          "note": "It's already short. Simpler won't help if it doesn't know who's reading."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Just one thing: who's reading this?",
+          "note": "Good: you don't have to know what's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "friendly",
+          "text": "Priya"
+        },
+        {
+          "id": "formal",
+          "text": "The whole department"
+        }
+      ],
+      "drafts": {
+        "friendly": "Here's a draft.\n\nHi Priya,\nNo receipts needed. You get a daily allowance (per diem) for the city. First and last travel days are paid at 75%, and conference-provided meals are deducted. Claim within 30 days.\nHave a great trip!",
+        "formal": "Here's a draft.\n\nDear colleagues, for international travel:\nNo receipts needed. You get a daily allowance (per diem) for the city. First and last travel days are paid at 75%, and conference-provided meals are deducted. Claim within 30 days.\nQuestions? Contact the department office."
+      },
+      "phrase": "Ask me 3 questions before you answer.",
+      "conceptId": "context",
+      "conceptNote": "The sentence got a better reply once it had context."
+    },
+    {
+      "id": "admin-action-items",
+      "role": "admin",
+      "time": "10:30",
+      "from": "You",
+      "subject": "Turn Friday's meeting notes into action items",
+      "body": "Two pages of messy notes, eight people, nobody wrote down who agreed to what.",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "Sorting messy notes into tasks is a strength. You check the owners and dates before sharing.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "meeting notes action items template",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "vague",
+              "text": "I work here.",
+              "wrong": "Too vague. Say your role, so it knows what kind of list you need."
+            },
+            {
+              "id": "admin",
+              "text": "I'm a department admin."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "notes",
+              "text": "I have two pages of messy notes from Friday's meeting with eight people, and nobody wrote down who agreed to what."
+            },
+            {
+              "id": "keywords",
+              "text": "meeting notes action items template",
+              "wrong": "That's how you'd search for a template. Tell the AI what actually happened."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It wasn't at the meeting. Without the notes, it can only guess."
+            },
+            {
+              "id": "notes",
+              "text": "Here are the notes: [paste the notes, first names only]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "list",
+              "text": "Turn them into action items, each with an owner and a due date."
+            },
+            {
+              "id": "help",
+              "text": "Help.",
+              "wrong": "Help with what? Name the result: a list with owners and dates."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here are 9 action items:\n1. Book the spring workshop room: Dana, by Mar 6\n2. Send budget figures to Finance: Omar, by Mar 4\n3. Update the visitor policy: [owner?]\n…\nThree items had no clear owner, so I marked them [owner?].",
+      "firstNote": "Organized and clear. But it doesn't know where the list is going. Throw it back.",
+      "moves": [
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Length isn't the problem. It needs to fit where the list is going."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I guessed due dates from phrases like \"next week.\" Check those and the three [owner?] items. One question: where will this list go?",
+          "note": "Good: now you know what to check."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google a template.",
+          "correct": false,
+          "note": "A blank template means starting over. Keep the conversation going instead."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: where will this list go?",
+          "note": "Good: the AI asks for what it's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "email",
+          "text": "An email to all eight"
+        },
+        {
+          "id": "sheet",
+          "text": "A shared tracking sheet"
+        }
+      ],
+      "drafts": {
+        "email": "Here's a draft.\n\nSubject: Action items from Friday's meeting\nHi all, here's what we agreed. Please reply by Wednesday if anything is wrong.\n• Dana: book the spring workshop room by Mar 6\n• Omar: send budget figures to Finance by Mar 4\n• [owner?]: update the visitor policy\nCan someone take the open items? Thanks!",
+        "sheet": "Here's a draft. Paste it into the sheet.\n\nTask | Owner | Due | Status\nBook spring workshop room | Dana | Mar 6 | Not started\nSend budget figures to Finance | Omar | Mar 4 | Not started\nUpdate visitor policy | [owner?] | [date?] | Needs owner"
+      },
+      "phrase": "What did you assume, and what should I verify?",
+      "conceptId": "assistant",
+      "conceptNote": "The assistant did the sorting. You stayed in charge of checking who agreed to what."
+    },
+    {
+      "id": "admin-ref-errors",
+      "role": "admin",
+      "time": "11:15",
+      "from": "Marco, Finance",
+      "subject": "The budget sheet shows #REF! everywhere",
+      "body": "Someone deleted a column and now half the totals are broken. Can you fix it before 2pm?",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It explains the error and walks you through the fix. You make the changes and check the totals.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "spreadsheet ref error deleted column fix",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "admin",
+              "text": "I'm a department admin, not a spreadsheet expert."
+            },
+            {
+              "id": "roleplay",
+              "text": "Pretend you're the finance director.",
+              "wrong": "Role-play doesn't tell it about you. Say who you are, so it pitches the help right."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "spreadsheet ref error deleted column fix",
+              "wrong": "Keyword-speak gets you a generic article. Describe what happened in a sentence."
+            },
+            {
+              "id": "broken",
+              "text": "Someone deleted a column in our budget sheet, and now many totals show #REF! errors that I need to fix before 2pm."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "formulas",
+              "text": "Here are the column names and two broken formulas: [paste them]."
+            },
+            {
+              "id": "whole",
+              "text": "Here's the whole sheet, including staff salaries: [paste everything].",
+              "wrong": "Too much, and some of it is personal. Column names and a few formulas are enough."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lecture",
+              "text": "Tell me everything about spreadsheet formulas.",
+              "wrong": "That's a course, not a fix. Ask for what you need by 2pm."
+            },
+            {
+              "id": "steps",
+              "text": "Explain what broke and give me step-by-step fixes."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Your totals pointed to column F, which was deleted, so the formulas lost their reference. Two fixes:\n1. Restore an earlier version from the sheet's version history.\n2. Rewrite each total to skip the missing column, e.g. =SUM(E2:E40).\nCheck one total by hand before trusting the rest.",
+      "firstNote": "Two good routes. But which fits your sheet? Throw it back.",
+      "moves": [
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search the error code.",
+          "correct": false,
+          "note": "You'd get general advice. The AI already knows your columns. Keep going."
+        },
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Yes: restoring an earlier version fixes everything at once. One question: was anything else edited after the column was deleted?",
+          "note": "Good: under time pressure, simpler often wins."
+        },
+        {
+          "id": "formal",
+          "phrase": "Make it more formal.",
+          "correct": false,
+          "note": "Tone isn't the issue. It needs facts about your sheet."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Just one thing: was anything else edited after the column was deleted?",
+          "note": "Good: it tells you what's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "no",
+          "text": "No, just the deletion"
+        },
+        {
+          "id": "yes",
+          "text": "Yes, others kept editing"
+        }
+      ],
+      "drafts": {
+        "no": "Here's a draft.\n\n1. Open the sheet's version history.\n2. Pick the version from just before the column was deleted.\n3. Restore it.\n4. Check one total by hand.\n5. Tell Marco it's fixed, and ask people not to delete columns without checking first.",
+        "yes": "Here's a draft.\n\n1. Open version history and copy the deleted column from an earlier version.\n2. In the current sheet, insert a blank column where it was.\n3. Paste the column back.\n4. Re-enter the formulas, e.g. =SUM(F2:F40).\n5. Check one total by hand, then tell Marco."
+      },
+      "phrase": "Is there a simpler way?",
+      "conceptId": "version-control",
+      "conceptNote": "Version history is version control: you can roll back to before the mistake."
+    },
+    {
+      "id": "admin-schedule",
+      "role": "admin",
+      "time": "1:40",
+      "from": "Dean's office",
+      "subject": "Find a time for six people next week",
+      "body": "Six calendars, two time zones, one hour needed.",
+      "verdict": {
+        "bucket": "not-yet",
+        "why": "A chat assistant can't see calendars or send invites; that needs an agent with calendar access. It can draft the poll.",
+        "volatility": "volatile",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-03"
+      },
+      "searchSpeak": "find meeting time six people timezones",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "genius",
+              "text": "You are a scheduling genius.",
+              "wrong": "Compliments don't help it. Say who you are and who you're scheduling for."
+            },
+            {
+              "id": "admin",
+              "text": "I'm a department admin scheduling for the dean's office."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "meeting",
+              "text": "I need a one-hour meeting next week for six people across two time zones."
+            },
+            {
+              "id": "keywords",
+              "text": "find meeting time six people timezones",
+              "wrong": "Those are search terms. A full sentence tells the AI what you're trying to do."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "check",
+              "text": "Nothing. Just check their calendars.",
+              "wrong": "A chat assistant can't see calendars. Paste the availability yourself."
+            },
+            {
+              "id": "availability",
+              "text": "Here's when each person is free, in their own time zone: [paste availability, first names only]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "shortlist",
+              "text": "Give me three slots that work for everyone and draft a short poll message."
+            },
+            {
+              "id": "help",
+              "text": "Help.",
+              "wrong": "Too open. Name the result: a shortlist and a message."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Three slots work for all six:\n1. Tue 9:00–10:00 (3:00–4:00 pm for the second group)\n2. Wed 10:00–11:00 (4:00–5:00 pm)\n3. Thu 9:00–10:00 (3:00–4:00 pm)\n\nPoll message: \"Please pick every slot that works for you by Friday noon.\"",
+      "firstNote": "Useful slots and a start on the message. But it doesn't know who's sending it. Throw it back.",
+      "moves": [
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Happy to. One question: who will send the poll?",
+          "note": "Good: you don't need the right question. It finds it."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google a scheduling tool.",
+          "correct": false,
+          "note": "A new tool still needs the message. Stay in the conversation."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed nobody meets before 8 am local time. Check that. One question: who will send the poll?",
+          "note": "Good: it shows its guesses so you can check them."
+        },
+        {
+          "id": "shorter",
+          "phrase": "Make it shorter.",
+          "correct": false,
+          "note": "It's already short. What's missing is something only you know."
+        }
+      ],
+      "answers": [
+        {
+          "id": "me",
+          "text": "I'll send it"
+        },
+        {
+          "id": "dean",
+          "text": "The dean will send it"
+        }
+      ],
+      "drafts": {
+        "me": "Here's a draft.\n\nHi all,\nI'm setting up a one-hour meeting for the dean next week. Please pick every slot that works for you by Friday noon:\n• Tue 9:00–10:00 (3:00–4:00 pm)\n• Wed 10:00–11:00 (4:00–5:00 pm)\n• Thu 9:00–10:00 (3:00–4:00 pm)\nTimes in brackets are for the second office. Thanks!",
+        "dean": "Here's a draft.\n\nDear colleagues,\nI'd like us to meet for an hour next week. Please choose every slot that suits you by Friday noon:\n• Tue 9:00–10:00 (3:00–4:00 pm)\n• Wed 10:00–11:00 (4:00–5:00 pm)\n• Thu 9:00–10:00 (3:00–4:00 pm)\nTimes in brackets are for the second office. Thank you."
+      },
+      "phrase": "I'm not sure what to ask. Interview me about my problem.",
+      "conceptId": "agent",
+      "conceptNote": "An agent with calendar access could find and book the slot. A chat assistant can't, yet."
+    },
+    {
+      "id": "admin-grade-complaint",
+      "role": "admin",
+      "time": "3:20",
+      "from": "A student",
+      "subject": "Formal complaint about a grade",
+      "body": "A sensitive complaint with personal details that needs a careful, official response.",
+      "verdict": {
+        "bucket": "shouldnt",
+        "why": "The response is an official, accountable decision involving private data. People own it. AI can outline a respectful acknowledgment.",
+        "volatility": "stable",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-12"
+      },
+      "searchSpeak": "how to respond student grade complaint",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "admin",
+              "text": "I'm a department admin."
+            },
+            {
+              "id": "vague",
+              "text": "I'm in the office.",
+              "wrong": "Which office, doing what? Your role shapes the reply."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "how to respond student grade complaint",
+              "wrong": "That's search-speak. Say what's happening and what you need to do."
+            },
+            {
+              "id": "complaint",
+              "text": "A student sent a formal complaint about a grade, and I need to acknowledge it before it goes to the appeals committee."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "full",
+              "text": "Here's the full complaint: [paste it with the student's name and ID].",
+              "wrong": "Never paste a student's name, ID or complaint. The general situation is enough."
+            },
+            {
+              "id": "general",
+              "text": "No personal details: our process is to acknowledge within 5 working days and refer it to the committee."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "outline",
+              "text": "Outline a respectful acknowledgment I can adapt, without judging the complaint."
+            },
+            {
+              "id": "judge",
+              "text": "Tell me whether the student is right.",
+              "wrong": "That judgment stays with people. Ask for the wording, not the decision."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's an outline:\n1. Thank them and confirm you received the complaint.\n2. Say it has gone to the appeals committee.\n3. Give the timeline: a response within [X] working days.\n4. Name a contact for questions.\nNo comment on the grade itself. That's for the committee.",
+      "firstNote": "Neutral and respectful. But the format depends on how it's sent. Throw it back.",
+      "moves": [
+        {
+          "id": "job",
+          "phrase": "Explain that in terms of my job as a department admin.",
+          "correct": true,
+          "reply": "Your job is to acknowledge and route, not to judge. So the message confirms receipt, names the next step and stays neutral. One question: will it go out as an email or a formal letter?",
+          "note": "Good: it ties the advice to your role."
+        },
+        {
+          "id": "sure",
+          "phrase": "Are you sure?",
+          "correct": false,
+          "note": "It's an outline, not a fact check. It needs to know the format."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for a template.",
+          "correct": false,
+          "note": "A random template won't match your process. Keep the conversation going."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: will it go out as an email or a formal letter?",
+          "note": "Good: it asks before it writes."
+        }
+      ],
+      "answers": [
+        {
+          "id": "email",
+          "text": "A short email"
+        },
+        {
+          "id": "letter",
+          "text": "A formal letter"
+        }
+      ],
+      "drafts": {
+        "email": "Here's a draft.\n\nDear [Student name],\nThank you for your message. We've received your complaint about your grade and passed it to the appeals committee. You'll hear from them within [X] working days.\nIf you have questions in the meantime, contact [office email].\nKind regards,\n[Your name], Department Office",
+        "letter": "Here's a draft.\n\n[Date]\nDear [Student name],\nRe: Your formal grade complaint\nWe confirm receipt of your complaint dated [date]. In line with our process, it has been referred to the appeals committee, which will respond within [X] working days.\nFor questions, please contact [office contact].\nYours sincerely,\n[Your name]\nDepartment Office"
+      },
+      "phrase": "Explain that in terms of my job as a department admin.",
+      "conceptId": "context",
+      "conceptNote": "You gave context without personal data: enough for a good outline, nothing private."
+    },
+    {
+      "id": "analyst-csv-dates",
+      "role": "analyst",
+      "time": "9:05",
+      "from": "Marcus, Operations",
+      "subject": "The export dates are a mess",
+      "body": "Hi, the attendance export from the booking system has dates in three different formats. Can you clean it up so we can sort by month? Thanks!",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "It's good at spotting date patterns and writing the fix. Test it on a copy and spot-check a few rows.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "csv fix inconsistent date formats",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "expert",
+              "text": "You are a world-class data scientist.",
+              "wrong": "Flattery adds nothing. Say who you are and what tools you use."
+            },
+            {
+              "id": "analyst",
+              "text": "I'm a data analyst who works in spreadsheets."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "mixed",
+              "text": "I have a CSV export where the date column mixes formats like 03/04/2026, 2026-04-03 and April 3, 2026."
+            },
+            {
+              "id": "keywords",
+              "text": "csv fix inconsistent date formats",
+              "wrong": "Keywords make it guess. A full sentence shows what's actually wrong."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "full",
+              "text": "Here's the whole file, with everyone's names and emails.",
+              "wrong": "Never paste personal data. A few sample rows with names removed show the problem just as well."
+            },
+            {
+              "id": "sample",
+              "text": "Here are five sample rows with the names removed: [paste rows]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "formula",
+              "text": "Give me a formula that turns every date into YYYY-MM-DD."
+            },
+            {
+              "id": "lecture",
+              "text": "Tell me about date formats.",
+              "wrong": "That asks for a lecture. Name the result you want: a working fix."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Add a helper column with =TEXT(DATEVALUE(A2),\"yyyy-mm-dd\") and fill it down. It reads all three formats in your sample. One catch: 03/04/2026 could be March 4 or April 3. Your spreadsheet decides using your computer's region settings, so check a few rows.",
+      "firstNote": "A working fix, fast. But it can't know the day-month order. Throw it back before you trust it.",
+      "moves": [
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Length isn't the problem. The open question is how the dates were entered."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed slash dates are month first, so verify that before sorting. Which date order does the booking system use?",
+          "note": "Good: it names the guess you need to check."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google the formula.",
+          "correct": false,
+          "note": "Back to keyword hunting. The AI already knows your data, so ask it."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. The one that matters most: Which date order does the booking system use?",
+          "note": "Good: it asks about what it can't see."
+        }
+      ],
+      "answers": [
+        {
+          "id": "month",
+          "text": "Month first, US style"
+        },
+        {
+          "id": "day",
+          "text": "Day first, so 03/04 is April 3"
+        }
+      ],
+      "drafts": {
+        "month": "Here's a draft.\n\nIn B2: =TEXT(DATEVALUE(A2),\"yyyy-mm-dd\")\nFill down, then copy and paste as values.\nWith month-first settings, 03/04/2026 becomes 2026-03-04.\nSpot-check five rows against the booking system before you sort by month.",
+        "day": "Here's a draft.\n\nSwap day and month for slash dates only.\nIn B2: =IF(ISNUMBER(FIND(\"/\",A2)), TEXT(DATE(RIGHT(A2,4),MID(A2,4,2),LEFT(A2,2)),\"yyyy-mm-dd\"), TEXT(DATEVALUE(A2),\"yyyy-mm-dd\"))\nFill down and paste as values. 03/04/2026 becomes 2026-04-03.\nSpot-check five rows before you sort."
+      },
+      "phrase": "What did you assume, and what should I verify?",
+      "conceptId": "model",
+      "conceptNote": "The model filled a gap with a likely guess. Asking what it assumed caught it."
+    },
+    {
+      "id": "analyst-board-summary",
+      "role": "analyst",
+      "time": "10:30",
+      "from": "Dana, Programs",
+      "subject": "Q3 numbers for the board?",
+      "body": "Could you send me a few lines on how Q3 went? I'm presenting to the board on Thursday, and the spreadsheet means nothing to me.",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It turns numbers into plain sentences well. You supply the figures and check every number it repeats.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "summarize quarterly results non technical",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "analyst",
+              "text": "I'm the data analyst for our programs team."
+            },
+            {
+              "id": "best",
+              "text": "You are the best writer in the world.",
+              "wrong": "Praise tells it nothing. Say who you are, so it knows what you can supply."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "summarize quarterly results non technical",
+              "wrong": "Search-speak drops the story: who's reading and why. Say it as a sentence."
+            },
+            {
+              "id": "board",
+              "text": "My manager needs a short summary of our Q3 results for the board, and she isn't technical."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "figures",
+              "text": "Here are the key figures, compared with Q2: [paste the summary table]."
+            },
+            {
+              "id": "none",
+              "text": "Nothing. It can work out our results.",
+              "wrong": "It has never seen your numbers. Without them, it can only make things up."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "help",
+              "text": "Help.",
+              "wrong": "Too vague to act on. Say what you want back: a few plain lines."
+            },
+            {
+              "id": "lines",
+              "text": "Write three or four plain sentences she can say out loud."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Q3 was a solid quarter. Program sign-ups rose 12% over Q2, to 1,340. Completion held steady at 81%. Cost per participant fell from $210 to $188, mostly because two workshops moved online. The one soft spot: repeat visits dipped 4%.",
+      "firstNote": "Plain and specific. But a board talk needs a point. Throw it back to the AI.",
+      "moves": [
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Just one thing: What does she want the board to do after hearing this?",
+          "note": "Good: you don't have to know what's missing."
+        },
+        {
+          "id": "detail",
+          "phrase": "Add more detail.",
+          "correct": false,
+          "note": "The board needs less, not more. Detail won't help until you know the goal."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. Start with the big one: What does she want the board to do after hearing this?",
+          "note": "Good: the AI finds the gap and asks."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll look up a summary template.",
+          "correct": false,
+          "note": "A template doesn't know your numbers. Keep the conversation going."
+        }
+      ],
+      "answers": [
+        {
+          "id": "inform",
+          "text": "Just stay informed"
+        },
+        {
+          "id": "approve",
+          "text": "Approve more online workshops"
+        }
+      ],
+      "drafts": {
+        "inform": "Here's a draft.\n\nQ3 was a steady quarter. Sign-ups rose 12% to 1,340, and 81% of people finished their program. We also spent less per person: $188, down from $210. Repeat visits dipped slightly, and we're looking into why.",
+        "approve": "Here's a draft.\n\nQ3 shows online workshops work. Moving two workshops online helped cut cost per person from $210 to $188, while sign-ups rose 12% and completion held at 81%. We'd like approval to move two more online next quarter."
+      },
+      "phrase": "What do you need from me to get this right?",
+      "conceptId": "assistant",
+      "conceptNote": "An assistant drafts well from what you give it. Knowing the board's goal shaped the message."
+    },
+    {
+      "id": "analyst-live-numbers",
+      "role": "analyst",
+      "time": "11:15",
+      "from": "Tom, Finance",
+      "subject": "Today's sign-ups, right now?",
+      "body": "Can you get me today's sign-up count straight from the production database before my 2:00 meeting? Live numbers, please, not last week's export.",
+      "verdict": {
+        "bucket": "not-yet",
+        "why": "A chat assistant can't reach your database. That needs an agent with tool access. It can write the query you run.",
+        "volatility": "volatile",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-03"
+      },
+      "searchSpeak": "sql query count signups today",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "vague",
+              "text": "I work here.",
+              "wrong": "Too vague. Say your role, and that you can run queries yourself."
+            },
+            {
+              "id": "analyst",
+              "text": "I'm a data analyst with read-only access to our database."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "finance",
+              "text": "Finance wants today's sign-up count from the production database before a 2:00 meeting."
+            },
+            {
+              "id": "keywords",
+              "text": "sql query count signups today",
+              "wrong": "Those are search terms. Tell it what's going on, in a sentence."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "columns",
+              "text": "The table is called signups, and here are its column names: [paste column names]."
+            },
+            {
+              "id": "password",
+              "text": "Here's our database password so you can log in.",
+              "wrong": "Never paste passwords. And a chat assistant can't log in anyway."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lookup",
+              "text": "Look up the number for me.",
+              "wrong": "It has no access to your database. Ask for the part it can do: the query."
+            },
+            {
+              "id": "query",
+              "text": "Write a query I can run to count today's sign-ups."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's a query:\n\nSELECT COUNT(*) FROM signups WHERE created_at >= CURRENT_DATE;\n\nRun it with your read-only account. It counts every row created since midnight. If the table keeps test or canceled sign-ups, those are included too.",
+      "firstNote": "A real query in seconds. But \"today\" can mean different things. Throw it back.",
+      "moves": [
+        {
+          "id": "simpler",
+          "phrase": "Say it more simply.",
+          "correct": false,
+          "note": "The query is already one line. Simpler won't fix what \"today\" means."
+        },
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Okay. First, the part that most often goes wrong: Which time zone should \"today\" use?",
+          "note": "Good: it finds the questions for you."
+        },
+        {
+          "id": "search",
+          "phrase": "Forget it, I'll search for a SQL tutorial.",
+          "correct": false,
+          "note": "A tutorial won't know your table. The AI already does, so keep asking."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed midnight on the database server's clock, which is often UTC. Which time zone should \"today\" use?",
+          "note": "Good: hidden guesses come out before the meeting."
+        }
+      ],
+      "answers": [
+        {
+          "id": "utc",
+          "text": "Server time (UTC) is fine"
+        },
+        {
+          "id": "local",
+          "text": "Our office's local time"
+        }
+      ],
+      "drafts": {
+        "utc": "Here's a draft.\n\nSELECT COUNT(*) AS signups_today\nFROM signups\nWHERE created_at >= CURRENT_DATE;\n\nThis counts since midnight UTC. Run it with your read-only account, and tell Finance what time you ran it, since the number keeps changing.",
+        "local": "Here's a draft.\n\nSELECT COUNT(*) AS signups_today\nFROM signups\nWHERE created_at >= date_trunc('day', now() AT TIME ZONE '[your time zone]') AT TIME ZONE '[your time zone]';\n\nThis counts since midnight office time. Run it with your read-only account and note when you ran it."
+      },
+      "phrase": "I'm not sure what to ask. Interview me about my problem.",
+      "conceptId": "agent",
+      "conceptNote": "Running the query live would need an agent with database access. For now, you run it."
+    },
+    {
+      "id": "analyst-dashboard-api",
+      "role": "analyst",
+      "time": "1:40",
+      "from": "You",
+      "subject": "Ask IT for a live dashboard",
+      "body": "Your manager wants a sign-up dashboard that updates itself. You need to ask IT to let it read from the database through an API, but you're unsure how to word it.",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It drafts a clear technical request in IT's language. You supply what the dashboard needs and check the details.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "how to request api access dashboard",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "analyst",
+              "text": "I'm a data analyst, not a developer."
+            },
+            {
+              "id": "engineer",
+              "text": "You are a senior software engineer.",
+              "wrong": "Role-play won't help. Say who you are, so it explains things in your terms."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "how to request api access dashboard",
+              "wrong": "That's how you'd search. A sentence says what you're actually trying to do."
+            },
+            {
+              "id": "request",
+              "text": "I need to ask our IT team for a dashboard that reads sign-up numbers from our database through an API."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. IT will know what I mean.",
+              "wrong": "IT may not, and neither will the AI. Say what the dashboard shows and how often."
+            },
+            {
+              "id": "needs",
+              "text": "It should show daily sign-ups by program, updated every hour, for about ten staff."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "draft",
+              "text": "Draft a short request to IT that uses the right terms."
+            },
+            {
+              "id": "lecture",
+              "text": "Explain how APIs work.",
+              "wrong": "That's a lecture. You need a request you can send, not a course."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's a start:\n\nHi IT team, I'd like a dashboard showing daily sign-ups by program, refreshed hourly, for about ten staff. Could we get read-only API access to the sign-up data in the database, so the dashboard's frontend can pull it? Happy to discuss what's easiest.",
+      "firstNote": "It uses the right words. But IT may have an easier route. Throw it back before you send.",
+      "moves": [
+        {
+          "id": "formal",
+          "phrase": "Make it more formal.",
+          "correct": false,
+          "note": "Tone isn't the gap. You don't know yet what IT would rather build."
+        },
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Maybe. Some teams skip a new API and connect a dashboard tool to a read-only copy of the database. Does IT already have a dashboard tool?",
+          "note": "Good: it checks for an easier route first."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll just google API access requests.",
+          "correct": false,
+          "note": "Search results don't know your IT team. Keep the conversation going."
+        },
+        {
+          "id": "explain",
+          "phrase": "Explain that in terms of my job as an analyst.",
+          "correct": true,
+          "reply": "An API is like a standing data request: the dashboard asks, the database answers, and nobody exports files. Does IT already have a dashboard tool?",
+          "note": "Good: now you can talk to IT with confidence."
+        }
+      ],
+      "answers": [
+        {
+          "id": "yes",
+          "text": "Yes, they have one"
+        },
+        {
+          "id": "no",
+          "text": "No, or I don't know"
+        }
+      ],
+      "drafts": {
+        "yes": "Here's a draft.\n\nHi IT team,\nCould we connect our existing dashboard tool to a read-only copy of the sign-up data? I'd like daily sign-ups by program, refreshed hourly, for about ten staff. If that's simpler than building a new API, great. Happy to talk it through.\nThanks!",
+        "no": "Here's a draft.\n\nHi IT team,\nI'd like a dashboard showing daily sign-ups by program, refreshed hourly, for about ten staff. Could we get read-only API access to that data, or is there a simpler option you'd recommend? I'm happy to meet and explain what it needs.\nThanks!"
+      },
+      "phrase": "Is there a simpler way?",
+      "conceptId": "api",
+      "conceptNote": "The API is the doorway: the dashboard asks the database for data without anyone exporting files."
+    },
+    {
+      "id": "analyst-staff-cuts",
+      "role": "analyst",
+      "time": "3:20",
+      "from": "Greg, Operations",
+      "subject": "Who should we cut?",
+      "body": "Budget's tight. Can you run the productivity numbers and give me the five lowest performers we should let go? Need it by Friday.",
+      "verdict": {
+        "bucket": "shouldnt",
+        "why": "Who loses their job is a human decision with fairness and legal stakes. AI can help you explain what the data can't show.",
+        "volatility": "stable",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-12"
+      },
+      "searchSpeak": "rank employees by productivity metrics",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "analyst",
+              "text": "I'm a data analyst in operations."
+            },
+            {
+              "id": "hr",
+              "text": "Pretend you're the head of HR.",
+              "wrong": "Role-play hands it authority it doesn't have. Say who you really are."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "rank employees by productivity metrics",
+              "wrong": "Keywords drop the stakes. Say the real situation so it can respond with care."
+            },
+            {
+              "id": "layoffs",
+              "text": "My director asked me for a list of the five lowest performers to lay off, based on productivity numbers."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "anon",
+              "text": "Our data counts tasks closed per week, by team, with no names: [paste anonymized summary]."
+            },
+            {
+              "id": "records",
+              "text": "Here's the spreadsheet with everyone's names, salaries and reviews.",
+              "wrong": "Never paste staff records. Names and salaries don't belong in a chat assistant."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "decide",
+              "text": "Tell me who to let go.",
+              "wrong": "That's a human decision with people's livelihoods at stake. Ask for help you can review."
+            },
+            {
+              "id": "explain",
+              "text": "Help me write a reply explaining what these numbers can and can't show."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's the core of it: tasks closed per week measures volume, not quality or difficulty. It misses part-time schedules, leave, and work like training others. So the data can't fairly rank people for layoffs. I can help you draft a reply that offers what it can show: workload trends by team.",
+      "firstNote": "Clear and honest. But the reply has to land with your director. Throw it back to the AI.",
+      "moves": [
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. Let's start with the one that shapes the tone. Is your director open to another approach, or set on getting a list?",
+          "note": "Good: the right tone depends on your director."
+        },
+        {
+          "id": "sure",
+          "phrase": "Are you sure?",
+          "correct": false,
+          "note": "Accuracy isn't the issue here. The question is how to say no well."
+        },
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Okay. This is a hard conversation, so first: is your director open to another approach, or set on getting a list?",
+          "note": "Good: it helps you think through a hard conversation."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for ranking templates.",
+          "correct": false,
+          "note": "A template would rank people anyway. Stay in the conversation and work out the reply."
+        }
+      ],
+      "answers": [
+        {
+          "id": "open",
+          "text": "Open to another approach"
+        },
+        {
+          "id": "set",
+          "text": "Set on getting a list"
+        }
+      ],
+      "drafts": {
+        "open": "Here's a draft.\n\nHi Greg,\nOur productivity data counts tasks closed, not quality, difficulty or time on leave, so it can't fairly rank individuals. What it can show is workload by team. I could have that ready by Friday to support your conversation with HR about options.\nBest,",
+        "set": "Here's a draft.\n\nHi Greg,\nI understand the budget pressure. I can't responsibly produce a layoff list from this data: tasks closed doesn't capture quality, difficulty or leave, and the decision needs HR and managers. I can bring team-level workload numbers to a meeting with HR this week.\nBest,"
+      },
+      "phrase": "Ask me 3 questions before you answer.",
+      "conceptId": "context",
+      "conceptNote": "Anonymized context was enough for real help. The decision itself stayed with people."
+    },
+    {
+      "id": "pm-deploy",
+      "role": "pm",
+      "time": "9:05",
+      "from": "Dana, Sales",
+      "subject": "Why isn't the fix live yet?",
+      "body": "Hi! Lee said the export bug fix was done on Monday, but customers still see the bug. When will it actually be fixed?",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It turns developer jargon into a clear reply for a stakeholder. You confirm the release date with the team.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "merged but not deployed meaning",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "vague",
+              "text": "I work here.",
+              "wrong": "Too vague. Say your role, so it knows who is explaining to whom."
+            },
+            {
+              "id": "pm",
+              "text": "I'm a project manager on a small software team."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "ask",
+              "text": "A sales colleague asks why a bug fix that's done still isn't live for customers."
+            },
+            {
+              "id": "keywords",
+              "text": "merged but not deployed meaning",
+              "wrong": "Search terms leave out who's asking and why. Say what's happening in a sentence."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "process",
+              "text": "The developer says the fix is merged in the repository but not deployed to the cloud yet, and we usually release weekly."
+            },
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It can't know your team's release process. Without it, it can only guess."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lecture",
+              "text": "Tell me how deployments work.",
+              "wrong": "That asks for a lecture. Name the result you need: a reply for your colleague."
+            },
+            {
+              "id": "draft",
+              "text": "Draft a short, jargon-free reply I can send her."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Hi Dana, the fix is finished and approved, but it hasn't been released yet. Think of a document that's signed off but not yet mailed. We usually release weekly, so customers should see the fix after the next release. I'll confirm the date and let you know.",
+      "firstNote": "Clear and jargon-free. But it guesses at the date. Throw it back to the AI.",
+      "moves": [
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google what \"deployed\" means.",
+          "correct": false,
+          "note": "That's the search habit. Keep the conversation going and throw the question back."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed the fix goes out in the next weekly release. Is the next deployment date confirmed?",
+          "note": "Good: it shows you the guess to check."
+        },
+        {
+          "id": "technical",
+          "phrase": "Make it more technical.",
+          "correct": false,
+          "note": "Dana isn't technical. More jargon would undo the point of the reply."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: is the next deployment date confirmed?",
+          "note": "Good: it finds the gap before you send."
+        }
+      ],
+      "answers": [
+        {
+          "id": "thursday",
+          "text": "Yes, it's Thursday"
+        },
+        {
+          "id": "unset",
+          "text": "Not confirmed yet"
+        }
+      ],
+      "drafts": {
+        "thursday": "Here's a draft.\n\nHi Dana,\nThe fix is finished and approved, but not released yet. Think of a document that's signed off but not yet mailed. It goes out in Thursday's release, so customers will see it after that.\nI'll let you know once it's live.",
+        "unset": "Here's a draft.\n\nHi Dana,\nThe fix is finished and approved, but not released yet. Think of a document that's signed off but not yet mailed. The release date isn't set yet. I'll confirm it with the team and get back to you by tomorrow.\nThanks for your patience."
+      },
+      "phrase": "What did you assume, and what should I verify?",
+      "conceptId": "deployment",
+      "conceptNote": "Merged means the code is in the repository. Deployment is when customers actually get it."
+    },
+    {
+      "id": "pm-status",
+      "role": "pm",
+      "time": "10:30",
+      "from": "You",
+      "subject": "Weekly status update due at noon",
+      "body": "Your director wants the weekly status update by noon. All you have is this week's standup thread: forty messages of updates, blockers and side chats.",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "Turning a messy thread into a clean summary is a strength. You check the facts and tone before sending.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "weekly status report template",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "pm",
+              "text": "I'm the project manager for a five-person software team."
+            },
+            {
+              "id": "roleplay",
+              "text": "Imagine you are a project manager.",
+              "wrong": "Role-play isn't who you are. Tell it your actual role."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "weekly status report template",
+              "wrong": "Those are search words. A template isn't your update. Say what you need to do."
+            },
+            {
+              "id": "update",
+              "text": "I need to turn this week's standup thread into a status update for my director."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "thread",
+              "text": "Here's the thread, with names swapped for roles: [paste the standup thread]."
+            },
+            {
+              "id": "overshare",
+              "text": "Here's the full thread, including the side chat about Sam's sick days.",
+              "wrong": "Personal details don't belong in a status update, or in a chat with AI. Remove them first."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "vague",
+              "text": "Help.",
+              "wrong": "Too vague. Say what you want back: a short update grouped as done, next and blocked."
+            },
+            {
+              "id": "summary",
+              "text": "Summarize it as a short update: done, next and blocked."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Done: Login page redesign shipped; search fixes merged.\nNext: Start the reporting dashboard; finish the data export.\nBlocked: Payments work is waiting on the vendor's API keys.\nI left out side chats and repeated updates.",
+      "firstNote": "Clean and grouped. But it doesn't know your director. Throw it back to the AI.",
+      "moves": [
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Happy to. The key question first: how much detail does your director want?",
+          "note": "Good: the AI leads, so you needn't know what to ask."
+        },
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Directors skim. Longer isn't better if it misses what they care about."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll find a status template online.",
+          "correct": false,
+          "note": "A template is still empty. Keep the conversation going instead."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "One thing: how much detail does your director want?",
+          "note": "Good: it tells you what's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "headlines",
+          "text": "Just the headlines"
+        },
+        {
+          "id": "detail",
+          "text": "Task-level detail"
+        }
+      ],
+      "drafts": {
+        "headlines": "Here's a draft.\n\nWeekly status: on track, one blocker\nDone: Login redesign shipped.\nNext: Reporting dashboard starts.\nBlocked: Payments is waiting on vendor API keys. I'm following up with the vendor.",
+        "detail": "Here's a draft.\n\nWeekly status: on track, one blocker\nDone:\n- Login page redesign shipped\n- Search fixes merged\nNext:\n- Start the reporting dashboard\n- Finish the data export\nBlocked:\n- Payments: waiting on vendor API keys. I'm following up; if they slip past next week, payments moves to the next milestone."
+      },
+      "phrase": "I'm not sure what to ask. Interview me about my problem.",
+      "conceptId": "assistant",
+      "conceptNote": "The assistant drafted from what you gave it. You stayed the editor and checked it."
+    },
+    {
+      "id": "pm-risks",
+      "role": "pm",
+      "time": "11:15",
+      "from": "Marco, Engineering",
+      "subject": "Risk list for the beta?",
+      "body": "Can you put together a risk list for the March beta before Thursday's planning? Main worries so far: the backend database migration and two people on leave.",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It brainstorms risks and fixes quickly. You know the team, so you judge which risks are real.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "software project risk list examples",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "expert",
+              "text": "You are a world-class risk consultant.",
+              "wrong": "Flattery adds nothing. Say who you are, so it pitches the list at your level."
+            },
+            {
+              "id": "pm",
+              "text": "I'm a project manager on a small software team."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "beta",
+              "text": "Our engineering lead asked me for a risk list for our March beta milestone."
+            },
+            {
+              "id": "keywords",
+              "text": "software project risk list examples",
+              "wrong": "Keyword-speak gets you generic examples. A sentence gets you your project."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "overshare",
+              "text": "Ana and Raj are out on medical leave in February.",
+              "wrong": "Medical details are private. \"Two of five engineers are out in February\" is enough."
+            },
+            {
+              "id": "worries",
+              "text": "Known worries: a backend database migration, and two of five engineers out for part of February."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "list",
+              "text": "List the top risks, each with likelihood, impact and one mitigation."
+            },
+            {
+              "id": "decide",
+              "text": "Decide which features we should cut.",
+              "wrong": "Cutting scope is the team's call. Ask for the risk list, then decide together."
+            }
+          ]
+        }
+      ],
+      "firstReply": "1. Database migration overruns (likely, high): rehearse it on a copy of the data first.\n2. Less capacity in February (certain, medium): schedule migration work before the leave.\n3. Untested backend changes reach beta (possible, high): freeze features two weeks early.\n4. Outside dependencies slip (possible, medium): confirm them this week.",
+      "firstNote": "A solid start. But it doesn't know what's fixed and what can bend. Throw it back.",
+      "moves": [
+        {
+          "id": "simpler",
+          "phrase": "Say it more simply.",
+          "correct": false,
+          "note": "It's already a short list. Simpler won't tell it what can move."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed the March date is firm. Can the date move, or only the scope?",
+          "note": "Good: hidden assumptions shape every mitigation."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for a risk template.",
+          "correct": false,
+          "note": "Old habit. A template won't know your migration. Keep the conversation going."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: can the date move, or only the scope?",
+          "note": "Good: the AI finds what it's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "fixed",
+          "text": "The date is fixed"
+        },
+        {
+          "id": "flexible",
+          "text": "The date can slip"
+        }
+      ],
+      "drafts": {
+        "fixed": "Here's a draft.\n\nBeta risks (date fixed, scope flexible)\n1. Migration overruns: rehearse on a copy; if it fails, ship beta on the old database.\n2. February capacity: move migration work earlier; agree now which features can drop.\n3. Untested changes: feature freeze two weeks before beta.\n4. Dependencies: confirm this week.\nDecision for Thursday: the cut list.",
+        "flexible": "Here's a draft.\n\nBeta risks (scope fixed, date can slip)\n1. Migration overruns: rehearse on a copy; build in a two-week buffer.\n2. February capacity: plan around it and show the effect on the date.\n3. Untested changes: feature freeze two weeks before beta.\n4. Dependencies: confirm this week.\nDecision for Thursday: the latest acceptable beta date."
+      },
+      "phrase": "Ask me 3 questions before you answer.",
+      "conceptId": "database",
+      "conceptNote": "A database migration moves live data into a new structure. That's why it tops the list."
+    },
+    {
+      "id": "pm-tickets",
+      "role": "pm",
+      "time": "1:40",
+      "from": "You",
+      "subject": "Update every ticket before sprint review",
+      "body": "Sprint review is tomorrow. About 60 tickets in the team's tracker have stale statuses, and you'd like each one updated and commented before the meeting.",
+      "verdict": {
+        "bucket": "not-yet",
+        "why": "A chat assistant can't open your tracker; that needs an agent with access. It can sort an export and draft the comments.",
+        "volatility": "volatile",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-03"
+      },
+      "searchSpeak": "bulk update tickets in tracker",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "pm",
+              "text": "I'm a project manager running two-week sprints."
+            },
+            {
+              "id": "vague",
+              "text": "I work in tech.",
+              "wrong": "Too vague. Your role tells it what a sprint review means to you."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "bulk update tickets in tracker",
+              "wrong": "Search terms name a feature. Say what you're trying to finish, and by when."
+            },
+            {
+              "id": "stale",
+              "text": "About 60 tickets have stale statuses, and our sprint review is tomorrow."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "export",
+              "text": "Here's an export with titles, statuses and last-updated dates only: [paste the CSV]."
+            },
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It can't see your tracker. Without an export, it can only give general advice."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lecture",
+              "text": "Explain how ticket trackers work.",
+              "wrong": "That's a lecture you don't need. Ask for the result: groups and comment wording."
+            },
+            {
+              "id": "sort",
+              "text": "Sort them into groups and draft a one-line comment for each group."
+            }
+          ]
+        }
+      ],
+      "firstReply": "From your export: 22 are in review, 25 were updated this week, and 13 haven't changed in three weeks.\nSuggested comments:\nIn review: \"Ready to close once verified.\"\nActive: \"Still in progress, carrying into next sprint.\"\nStale: \"No activity in 3 weeks. Close or re-scope?\"",
+      "firstNote": "Useful sorting and wording. But updating 60 tickets one by one is slow. Throw it back.",
+      "moves": [
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Possibly. Many trackers let you edit in bulk or import changes from a spreadsheet. Does yours support bulk edit or CSV import?",
+          "note": "Good: it looks for a shortcut."
+        },
+        {
+          "id": "sure",
+          "phrase": "Are you sure?",
+          "correct": false,
+          "note": "It's sorting your own export. The problem is speed, not accuracy."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Mainly the fastest way into your tracker. Does yours support bulk edit or CSV import?",
+          "note": "Good: it names what it can't see."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll dig through the tracker's help pages.",
+          "correct": false,
+          "note": "That's searching again. The AI can plan it with you; keep going."
+        }
+      ],
+      "answers": [
+        {
+          "id": "csv",
+          "text": "Yes, CSV import works"
+        },
+        {
+          "id": "manual",
+          "text": "No, one at a time"
+        }
+      ],
+      "drafts": {
+        "csv": "Here's a draft.\n\nPlan (about 30 minutes):\n1. Export all 60 tickets.\n2. In the sheet, set statuses: 22 to Done once verified, 13 to Needs review.\n3. Add the matching comment to each row.\n4. Import a test file of 3 tickets first, then the rest.\n5. Leave the 25 active tickets for their owners.",
+        "manual": "Here's a draft.\n\nPlan (about an hour):\n1. Close the 22 in-review tickets first, once verified.\n2. Paste the stale comment on the 13 old tickets and tag each owner.\n3. Ask owners to update the 25 active ones.\nMessage to the team: \"Please update your in-progress tickets before tomorrow's review. Thanks!\""
+      },
+      "phrase": "Is there a simpler way?",
+      "conceptId": "agent",
+      "conceptNote": "An agent with access to your tracker could make the changes. A chat assistant can only plan them."
+    },
+    {
+      "id": "pm-feedback",
+      "role": "pm",
+      "time": "3:20",
+      "from": "You",
+      "subject": "Mid-year feedback for Jordan",
+      "body": "Mid-year reviews are due Friday. You need to rate Jordan, a developer on your team, from 1 to 5 and then talk it through with him.",
+      "verdict": {
+        "bucket": "shouldnt",
+        "why": "The rating is your judgment, and you're accountable for it. AI can help structure the conversation, without personal details.",
+        "volatility": "stable",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-12"
+      },
+      "searchSpeak": "performance review examples for developers",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "roleplay",
+              "text": "Pretend you're Jordan's manager.",
+              "wrong": "You're the manager, not the AI. Say who you are instead of role-play."
+            },
+            {
+              "id": "pm",
+              "text": "I'm a project manager, and I give mid-year feedback to developers on my team."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "prep",
+              "text": "I'm preparing a mid-year feedback conversation with one developer."
+            },
+            {
+              "id": "keywords",
+              "text": "performance review examples for developers",
+              "wrong": "That's search-speak. Examples are about someone else; a sentence describes your conversation."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "overshare",
+              "text": "Here's Jordan's full review file and my private notes on him.",
+              "wrong": "That's personal data. Describe patterns in general terms, not the person's file."
+            },
+            {
+              "id": "general",
+              "text": "In general terms: strong code quality, but two missed deadlines that weren't flagged early."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "structure",
+              "text": "Help me structure the conversation: what to say, and in what order."
+            },
+            {
+              "id": "rate",
+              "text": "Give him a rating from 1 to 5.",
+              "wrong": "The rating stays with you. Ask for help with structure, not the judgment."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Try three parts:\n1. Open with strengths: name one specific piece of high-quality work.\n2. Raise the concern as a pattern: two deadlines slipped without early warning. Ask what got in the way.\n3. Agree on one change, like flagging risks at standup, and a date to check in.",
+      "firstNote": "Good structure. But the tone depends on the history here. Throw it back to the AI.",
+      "moves": [
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll look up review examples online.",
+          "correct": false,
+          "note": "Other people's examples won't fit your situation. Keep the conversation going."
+        },
+        {
+          "id": "job",
+          "phrase": "Explain that in terms of my job as a project manager.",
+          "correct": true,
+          "reply": "Think of it like a milestone review: what went well, what slipped, what changes next. One thing sets the tone: has this concern been raised before?",
+          "note": "Good: it maps onto something you already do."
+        },
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Longer won't help. A short structure is easier to use live."
+        },
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Sure. The most useful question first: has this concern been raised before?",
+          "note": "Good: the AI asks what matters."
+        }
+      ],
+      "answers": [
+        {
+          "id": "first",
+          "text": "No, this is the first time"
+        },
+        {
+          "id": "repeat",
+          "text": "Yes, once before"
+        }
+      ],
+      "drafts": {
+        "first": "Here's a draft.\n\n1. Strengths: \"Your code reviews are some of the most careful on the team.\"\n2. Concern, raised gently: \"Two deadlines slipped and I found out late. What got in the way?\"\n3. Together: agree to flag risks at standup.\n4. Check in again in a month.",
+        "repeat": "Here's a draft.\n\n1. Strengths: \"Your code reviews are some of the most careful on the team.\"\n2. Concern, stated clearly: \"We talked about early warnings before, and two deadlines still slipped. I need this to change.\"\n3. Agree on specifics: flag any risk at standup the day you see it.\n4. Check in every two weeks, and write down what you agreed."
+      },
+      "phrase": "Explain that in terms of my job as a project manager.",
+      "conceptId": "assistant",
+      "conceptNote": "An assistant helps you prepare. The rating, and the conversation itself, stay with you."
+    },
+    {
+      "id": "researcher-script-error",
+      "role": "researcher",
+      "time": "9:05",
+      "from": "Dana, Lab manager",
+      "subject": "Old script stops with an error",
+      "body": "Marco's old analysis script in the lab repository now stops with \"KeyError: 'site_id'\". Can you get it working before Friday's lab meeting?",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It can explain the error and suggest a fix if you paste the message and code. You run it and check results.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "python keyerror site_id script fix",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "roleplay",
+              "text": "Pretend you are a senior programmer.",
+              "wrong": "Role-play hides the key fact: you aren't a programmer. Say who you are, so it explains plainly."
+            },
+            {
+              "id": "researcher",
+              "text": "I'm a researcher, not a programmer."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "script",
+              "text": "A script a former student left in our lab's repository stops with an error, and I need it running again."
+            },
+            {
+              "id": "keywords",
+              "text": "python keyerror site_id script fix",
+              "wrong": "Those are search keywords. Describe what happened in a sentence, the way you'd tell a colleague."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It can't see your repository. Without the error and the code, it can only guess."
+            },
+            {
+              "id": "error",
+              "text": "Here's the full error message and the lines it points to: [paste the error and code]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "explain",
+              "text": "Explain what went wrong in plain words and how to fix it."
+            },
+            {
+              "id": "help",
+              "text": "Help.",
+              "wrong": "Too vague to act on. Say what you want: an explanation and a fix."
+            }
+          ]
+        }
+      ],
+      "firstReply": "The script looks for a column called site_id, but your data file doesn't have one. Most likely the column was renamed, perhaps to site or Site_ID. Check the column names in the data file and change line 12 to match. Then run the script again.",
+      "firstNote": "Clear and plausible. But it guessed about your data file. Throw it back before you change code.",
+      "moves": [
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed the column was renamed, not dropped. Verify that against the file before you edit anything. What are the column names in your data file?",
+          "note": "Good: you see its guesses and what to check."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search the error online.",
+          "correct": false,
+          "note": "Back to search-speak. The AI already has your error; keep the conversation going."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Just one thing. What are the column names in your data file?",
+          "note": "Good: it names the missing piece for you."
+        },
+        {
+          "id": "formal",
+          "phrase": "Make it more formal.",
+          "correct": false,
+          "note": "Tone isn't the problem. The fix depends on your data, not on wording."
+        }
+      ],
+      "answers": [
+        {
+          "id": "rename",
+          "text": "It's called \"site\" now."
+        },
+        {
+          "id": "missing",
+          "text": "There's no site column at all."
+        }
+      ],
+      "drafts": {
+        "rename": "Here's a draft.\n\nThe fix: on line 12, change \"site_id\" to \"site\".\n\nBefore you trust the results:\n1. Run the script on a small sample.\n2. Compare one table with last year's report.\n3. Save the change in the repository with a note saying what you changed and why.",
+        "missing": "Here's a draft.\n\nThe script needs site IDs, and this file doesn't have them. Don't patch the code yet.\n\nNext steps:\n1. Ask Marco or Dana for the original data file.\n2. Check whether site IDs live in a separate file you can join.\n3. Paste me what you find, and we'll adjust the script together."
+      },
+      "phrase": "What do you need from me to get this right?",
+      "conceptId": "repository",
+      "conceptNote": "The script lives in a repository. Saving your fix there with a note keeps the analysis reproducible."
+    },
+    {
+      "id": "researcher-abstracts",
+      "role": "researcher",
+      "time": "10:30",
+      "from": "You",
+      "subject": "Five abstracts before reading group",
+      "body": "Reading group is tomorrow. You still need a quick overview of the five sleep and memory abstracts on the list.",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "Summarizing text you paste is a strength. Skim the originals to check nothing important was dropped.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "sleep memory studies summary",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "psych",
+              "text": "I'm a psychology researcher preparing for a reading group."
+            },
+            {
+              "id": "vague",
+              "text": "I work at a university.",
+              "wrong": "Too vague to help. Say your field and what it's for, so it pitches the summary right."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "sleep memory studies summary",
+              "wrong": "Search terms point to the whole web. A sentence points to your five abstracts."
+            },
+            {
+              "id": "overview",
+              "text": "Our reading group meets tomorrow, and I need a quick overview of five abstracts on sleep and memory."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "abstracts",
+              "text": "Here are the five abstracts: [paste abstracts 1 to 5]."
+            },
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It can't read your reading list. Paste the abstracts, or it will summarize from memory."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lecture",
+              "text": "Tell me everything about sleep research.",
+              "wrong": "That asks for a lecture. Name the result you need: a short overview of these five."
+            },
+            {
+              "id": "oneline",
+              "text": "Summarize each in one line: question, method and main finding."
+            }
+          ]
+        }
+      ],
+      "firstReply": "1. Naps and word recall: lab study, 40 students; nappers recalled more.\n2. Shift work: survey of 300 nurses; more memory complaints.\n3. Teen sleep: diary study; later bedtimes, lower test scores.\n4. Older adults: sleep trackers; deep sleep linked to recall.\n5. Review: effects are real but small.",
+      "firstNote": "Fast and true to the text. But is it the overview your group needs? Throw it back.",
+      "moves": [
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Longer isn't better for a reading group. First find out what the group needs."
+        },
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Happy to. Let's start here: what will the group do with this overview?",
+          "note": "Good: you don't need the right question."
+        },
+        {
+          "id": "search",
+          "phrase": "Forget it, I'll look these up online.",
+          "correct": false,
+          "note": "That's the search habit. The AI already has the abstracts; keep talking."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: what will the group do with this overview?",
+          "note": "Good: it asks before guessing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "pick",
+          "text": "Choose one paper to read closely"
+        },
+        {
+          "id": "gaps",
+          "text": "Spot gaps for our next study"
+        }
+      ],
+      "drafts": {
+        "pick": "Here's a draft.\n\nOur five sleep and memory studies, at a glance:\n1. Naps and word recall (lab, 40 students)\n2. Shift work and memory (survey, 300 nurses)\n3. Teen bedtimes and test scores (diary study)\n4. Deep sleep in older adults (sleep trackers)\n5. Review: effects real but small\n\nSuggested close read: #4. It's the only one that measures sleep directly over time.",
+        "gaps": "Here's a draft.\n\nWhat the five studies cover, and what they miss:\n- Mostly students and older adults; few working-age adults.\n- Only one study measures sleep directly (trackers).\n- None follows people for more than a month.\n\nQuestion for the group: which gap could our lab fill?\n\nCheck these points against the full papers before the meeting."
+      },
+      "phrase": "I'm not sure what to ask. Interview me about my problem.",
+      "conceptId": "context",
+      "conceptNote": "Pasting the abstracts gave the assistant context, so it summarized your five studies, not the web."
+    },
+    {
+      "id": "researcher-references",
+      "role": "researcher",
+      "time": "11:15",
+      "from": "Ruth, Co-investigator",
+      "subject": "References for the grant background",
+      "body": "Can you add five key references to our grant's background section by tomorrow? We claim community gardens improve wellbeing in older adults.",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It can suggest where to look and draft text. It can invent citations, so verify every one in a library database.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "community gardens wellbeing older adults references",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "expert",
+              "text": "You are a world-class professor.",
+              "wrong": "Flattery won't make references real. Say who you are and what the text is for."
+            },
+            {
+              "id": "researcher",
+              "text": "I'm a public health researcher writing a grant."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "refs",
+              "text": "I need key references for the background section, on whether community gardens improve wellbeing in older adults."
+            },
+            {
+              "id": "keywords",
+              "text": "community gardens wellbeing older adults references",
+              "wrong": "That's how you'd talk to a search box. Tell the AI what you're writing and why."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It doesn't know what you've claimed or already cited. Paste your paragraph so suggestions fit."
+            },
+            {
+              "id": "paragraph",
+              "text": "Here's our background paragraph and the three papers we already cite: [paste paragraph and reference list]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "support",
+              "text": "Suggest what kinds of studies would support each claim, and name any you know of."
+            },
+            {
+              "id": "choose",
+              "text": "Choose the five best references for us.",
+              "wrong": "Choosing what to cite is your call, and it may invent papers. Ask for leads to check."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Your paragraph makes two claims: gardening reduces loneliness, and it raises physical activity. Support would come from controlled trials of garden programs, systematic reviews on nature and wellbeing, and cohort studies of older adults. I can name specific papers, but check each one: I can get authors, years or titles wrong.",
+      "firstNote": "A useful map of the evidence. But some papers it names may not exist. Throw it back.",
+      "moves": [
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Yes: start from one recent systematic review and use its reference list. Which claim do you want to support first?",
+          "note": "Good: one review beats five scattered guesses."
+        },
+        {
+          "id": "shorter",
+          "phrase": "Make it shorter.",
+          "correct": false,
+          "note": "Length isn't the issue. The risk here is invented citations."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll just google it.",
+          "correct": false,
+          "note": "That's the search habit. Keep going: ask the AI what to check."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed you want peer-reviewed studies from the last ten years. Verify every title, author and year in a library database. Which claim do you want to support first?",
+          "note": "Good: it flags what could be wrong."
+        }
+      ],
+      "answers": [
+        {
+          "id": "loneliness",
+          "text": "Loneliness"
+        },
+        {
+          "id": "activity",
+          "text": "Physical activity"
+        }
+      ],
+      "drafts": {
+        "loneliness": "Here's a draft.\n\nSearch plan for the loneliness claim:\n1. Find a recent systematic review on garden or nature programs and loneliness in older adults.\n2. From its reference list, pick 2 or 3 controlled studies.\n3. Check each in the library database: authors, year, journal.\n\nDraft sentence: \"Community garden programs have been linked to lower loneliness in older adults [ref 1, ref 2].\"",
+        "activity": "Here's a draft.\n\nSearch plan for the physical activity claim:\n1. Find a recent systematic review on gardening and physical activity in older adults.\n2. From its reference list, pick 2 or 3 controlled or cohort studies.\n3. Check each in the library database: authors, year, journal.\n\nDraft sentence: \"Garden programs may increase physical activity among older adults [ref 3, ref 4].\""
+      },
+      "phrase": "What did you assume, and what should I verify?",
+      "conceptId": "model",
+      "conceptNote": "A language model predicts likely text, so a citation can look real and still be invented."
+    },
+    {
+      "id": "researcher-cloud-run",
+      "role": "researcher",
+      "time": "1:40",
+      "from": "Sam, Research computing",
+      "subject": "Rerun the analysis on the server",
+      "body": "Your account on the department's cloud server is ready. Could you rerun the survey analysis there and send me the output files by Thursday?",
+      "verdict": {
+        "bucket": "not-yet",
+        "why": "A chat assistant can't log in and run your analysis. That needs an agent with server access. It can walk you through the steps.",
+        "volatility": "volatile",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-03"
+      },
+      "searchSpeak": "run r script on cloud server",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "noncoder",
+              "text": "I'm a researcher who doesn't write code."
+            },
+            {
+              "id": "roleplay",
+              "text": "Pretend you're our IT department.",
+              "wrong": "Role-play doesn't help it explain. Say who you are, so the steps fit your skills."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "run r script on cloud server",
+              "wrong": "Keywords drop the important part: you've never done this before. Say it as a sentence."
+            },
+            {
+              "id": "rerun",
+              "text": "I've been asked to rerun our survey analysis on the department's cloud server, and I've never done that."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "setup",
+              "text": "I have an R script and a data file on my laptop, and a new account on the server."
+            },
+            {
+              "id": "password",
+              "text": "Here's my username and password: [paste login].",
+              "wrong": "Never paste passwords into a chat. It can't log in anyway; it only needs your setup."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lecture",
+              "text": "Explain how cloud computing works.",
+              "wrong": "That's a lecture. Ask for what you need: steps you can follow today."
+            },
+            {
+              "id": "steps",
+              "text": "Give me step-by-step instructions to run the script there and get the results back."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's the outline:\n1. Copy your script and data file to the server.\n2. Log in to the server from your laptop's terminal.\n3. Run the script with R.\n4. Copy the output files back to your laptop.\nEach step is one short command. I'll write them once I know a bit more about what you need.",
+      "firstNote": "A clear outline. But the right steps depend on your situation, and it hasn't asked. Throw it back.",
+      "moves": [
+        {
+          "id": "explain",
+          "phrase": "Explain that in terms of my job as a researcher.",
+          "correct": true,
+          "reply": "Think of the server as a shared lab computer you reach from your desk: send it files, start the run, collect the results. Do you need the results once, or every month?",
+          "note": "Good: new ideas land faster in your terms."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for a tutorial.",
+          "correct": false,
+          "note": "Tutorials don't know your setup. Keep the conversation going and throw it back."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: do you need the results once, or every month?",
+          "note": "Good: it finds out what it needs."
+        },
+        {
+          "id": "sure",
+          "phrase": "Are you sure?",
+          "correct": false,
+          "note": "Accuracy isn't the issue yet. The steps depend on details it doesn't have."
+        }
+      ],
+      "answers": [
+        {
+          "id": "once",
+          "text": "Just this once"
+        },
+        {
+          "id": "monthly",
+          "text": "Every month"
+        }
+      ],
+      "drafts": {
+        "once": "Here's a draft.\n\nIn your laptop's terminal app:\n1. scp analysis.R survey.csv you@server:~/  (copy files up)\n2. ssh you@server  (log in)\n3. Rscript analysis.R  (run it)\n4. exit, then scp you@server:~/output/* .  (copy results back)\n\nReplace \"you@server\" with the details Sam sent. Compare one table with your laptop run.",
+        "monthly": "Here's a draft.\n\nFor this month: copy files up, log in, run \"Rscript analysis.R\", copy the results back.\n\nFor every month, ask Sam:\n\"Can we schedule this analysis to run on the server on the 1st of each month and save results to our project folder?\"\n\nA scheduled run like that is tool work a chat assistant can't do for you yet."
+      },
+      "phrase": "Explain that in terms of my job as a researcher.",
+      "conceptId": "agent",
+      "conceptNote": "Running code on a server needs an agent with access. A chat assistant can only guide you."
+    },
+    {
+      "id": "researcher-transcripts",
+      "role": "researcher",
+      "time": "3:20",
+      "from": "Leah, PhD student",
+      "subject": "Can I upload my interview transcripts?",
+      "body": "Can I upload all 20 interview transcripts to an AI assistant to find themes? They include names, workplaces and health details. My deadline is next week!",
+      "verdict": {
+        "bucket": "shouldnt",
+        "why": "Identifiable participant data shouldn't go into a chat assistant; your ethics approval decides. AI can help plan the anonymization.",
+        "volatility": "stable",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-12"
+      },
+      "searchSpeak": "ai qualitative interview transcripts themes",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "supervisor",
+              "text": "I supervise a PhD student doing qualitative interviews."
+            },
+            {
+              "id": "vague",
+              "text": "I'm in research.",
+              "wrong": "Too vague. Say your role, so it knows you're responsible for the data."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "upload",
+              "text": "My student wants to upload 20 interview transcripts to an AI assistant to find themes, and they contain names and health details."
+            },
+            {
+              "id": "keywords",
+              "text": "ai qualitative interview transcripts themes",
+              "wrong": "Search terms leave out the risk: names and health details. A sentence carries it."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "paste",
+              "text": "Here's one transcript so you can see: [paste full transcript].",
+              "wrong": "That's real participant data. Describe the transcripts in general terms instead."
+            },
+            {
+              "id": "general",
+              "text": "Our ethics approval says data must be de-identified before analysis, and the transcripts mention names, employers, towns and medical conditions."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "decide",
+              "text": "Tell me if it's OK to upload them.",
+              "wrong": "That's a judgment for you and your ethics board. Ask for help with the plan."
+            },
+            {
+              "id": "plan",
+              "text": "Help me plan the steps to anonymize the transcripts before any analysis."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's a plan:\n1. Make a key file linking real names to codes (P01, P02…). Store it separately and securely.\n2. Replace names, employers and towns with codes or general terms (\"a hospital\", \"a small town\").\n3. Generalize medical details the analysis doesn't need.\n4. Have a second person spot-check a sample.\nOnly then consider AI for themes.",
+      "firstNote": "A solid plan. But it doesn't know what your approval allows. Throw it back.",
+      "moves": [
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "One thing: does your ethics approval allow de-identified data in outside tools?",
+          "note": "Good: it finds the deciding fact."
+        },
+        {
+          "id": "simpler",
+          "phrase": "Say it more simply.",
+          "correct": false,
+          "note": "It's already clear. What's missing is what your approval allows."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: does your ethics approval allow de-identified data in outside tools?",
+          "note": "Good: it asks before guessing."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google what other labs do.",
+          "correct": false,
+          "note": "Other labs' rules aren't yours. Keep going and throw the question back."
+        }
+      ],
+      "answers": [
+        {
+          "id": "yes",
+          "text": "Yes, once de-identified"
+        },
+        {
+          "id": "no",
+          "text": "No, only university systems"
+        }
+      ],
+      "drafts": {
+        "yes": "Here's a draft.\n\nLeah, before any AI tool:\n1. Make a key file (names to codes P01 to P20) and store it securely.\n2. Replace names, employers and towns; generalize medical details.\n3. I'll spot-check three transcripts.\nThen you can use an assistant to suggest themes. Treat them as a starting point: you code and decide.",
+        "no": "Here's a draft.\n\nLeah, our approval keeps transcripts on university systems, so no uploads, even anonymized.\n1. De-identify anyway: codes P01 to P20, key file stored separately.\n2. Code the transcripts in our approved software.\n3. You can still ask an assistant general questions, like how to build a codebook, without pasting any data."
+      },
+      "phrase": "Ask me 3 questions before you answer.",
+      "conceptId": "cloud",
+      "conceptNote": "A chat assistant runs in the cloud: what you paste leaves your computer. Anonymize first."
+    },
+    {
+      "id": "hr-job-posting",
+      "role": "hr",
+      "time": "9:05",
+      "from": "Marcus, Facilities",
+      "subject": "Job posting for a maintenance tech",
+      "body": "Can you turn my notes into a job posting? \"Maintenance tech, fix stuff, strong guy who can lift, young energetic team, 5 yrs exp.\" Need it live Friday.",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It turns rough notes into inclusive wording fast. You check pay, duties and legal requirements before it goes live.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "inclusive job posting template maintenance technician",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "vague",
+              "text": "I work here.",
+              "wrong": "Too vague. Saying you're in HR tells it to write for hiring, fairly and clearly."
+            },
+            {
+              "id": "hr",
+              "text": "I'm an HR generalist."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "notes",
+              "text": "A hiring manager sent rough notes for a maintenance technician posting, and some of the wording could put good candidates off."
+            },
+            {
+              "id": "keywords",
+              "text": "inclusive job posting template maintenance technician",
+              "wrong": "Search words leave out what's actually going on. Say it as a sentence."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It hasn't seen his notes or your layout. It would invent a generic posting."
+            },
+            {
+              "id": "notes",
+              "text": "Here are his notes and our standard posting layout: [paste notes and layout]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "rewrite",
+              "text": "Rewrite it as an inclusive posting and flag any wording I should change."
+            },
+            {
+              "id": "lecture",
+              "text": "Tell me about inclusive hiring.",
+              "wrong": "That asks for a lecture. Name the result you need: a posting you can publish."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's a start. Title: Maintenance Technician. You'll keep our buildings safe and running: repairs, inspections and work orders. You'll need 5 years' experience and be able to lift 50 lbs, with or without accommodation. Flagged: \"strong guy\" and \"young, energetic team\" can signal gender and age bias. I swapped them for the actual job requirements.",
+      "firstNote": "Fairer wording already. But it guessed some details, like the lifting weight. Throw it back.",
+      "moves": [
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll find a template online.",
+          "correct": false,
+          "note": "A template won't fix his wording. Keep the conversation going instead."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed the 50 lbs, the pay range and the schedule. Check those with Marcus. To start: is the role full-time or part-time?",
+          "note": "Good: you see the guesses before they go public."
+        },
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Length isn't the problem. Some details are guesses, and longer would add more."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: is the role full-time or part-time?",
+          "note": "Good: it asks instead of guessing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "fulltime",
+          "text": "Full-time, day shift"
+        },
+        {
+          "id": "parttime",
+          "text": "Part-time, evenings and weekends"
+        }
+      ],
+      "drafts": {
+        "fulltime": "Here's a draft.\n\nMaintenance Technician (full-time, day shift)\nKeep our buildings safe and running: repairs, inspections and work orders.\nYou bring: 5 years' maintenance experience; ability to lift [confirm weight], with or without accommodation.\nYou join: a friendly team that shares the work.\nPay: [approved range].\nWe welcome applicants of all backgrounds. Need an accommodation to apply? Contact HR.",
+        "parttime": "Here's a draft.\n\nMaintenance Technician (part-time, evenings and weekends)\nKeep our buildings safe and running: repairs, inspections and work orders.\nYou bring: 5 years' maintenance experience; ability to lift [confirm weight], with or without accommodation.\nHours: about [X] per week, set in advance.\nPay: [approved hourly range].\nWe welcome applicants of all backgrounds. Need an accommodation to apply? Contact HR."
+      },
+      "phrase": "What did you assume, and what should I verify?",
+      "conceptId": "assistant",
+      "conceptNote": "An assistant drafts and flags issues fast. You stay the editor who checks its guesses."
+    },
+    {
+      "id": "hr-sick-leave",
+      "role": "hr",
+      "time": "10:30",
+      "from": "Jordan, Customer Support",
+      "subject": "How does sick leave work here?",
+      "body": "Hi, I started two weeks ago. The handbook's leave section confuses me. How many sick days do I get, and do I need a doctor's note?",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "Give it your policy and it explains it in plain words well. You still check the numbers.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "sick leave policy doctor note new employee",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "hr",
+              "text": "I'm an HR generalist answering a new employee."
+            },
+            {
+              "id": "roleplay",
+              "text": "You are a friendly HR chatbot named Max.",
+              "wrong": "Role-play isn't information. Say who you are and who you're answering."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "sick leave policy doctor note new employee",
+              "wrong": "Keywords get you search results. A sentence tells it what's going on."
+            },
+            {
+              "id": "question",
+              "text": "A new hire asked how many sick days they get and when they need a doctor's note."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "policy",
+              "text": "Here's our leave policy: [paste the sick leave section]."
+            },
+            {
+              "id": "file",
+              "text": "Here's their full employee file, including salary and medical history.",
+              "wrong": "Oversharing. It needs the policy, not personal data. Never paste health or pay details."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "help",
+              "text": "Help.",
+              "wrong": "Too vague. Say what you want back: a short, plain answer to send."
+            },
+            {
+              "id": "explain",
+              "text": "Explain it in plain words in a short reply I can send."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Hi Jordan, welcome! You get 10 paid sick days a year, and they start right away. You only need a doctor's note if you're out more than 3 days in a row. Just tell your manager before your shift starts. Unused days roll over, up to 5.",
+      "firstNote": "Clear and plain, thanks to the policy. But does it fit what Jordan needs? Throw it back.",
+      "moves": [
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "It already answers both questions. Longer would bury them."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "One thing: should I also explain how to log a sick day in the HR application?",
+          "note": "Good: it tells you what's missing."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search the intranet for an FAQ.",
+          "correct": false,
+          "note": "That's the search habit. Keep the conversation going and throw it back."
+        },
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Yes: lead with the two answers and cut the rest. Should I also explain how to log a sick day in the HR application?",
+          "note": "Good: simpler is kinder for a new hire."
+        }
+      ],
+      "answers": [
+        {
+          "id": "steps",
+          "text": "Yes, add the steps"
+        },
+        {
+          "id": "short",
+          "text": "No, just the answer"
+        }
+      ],
+      "drafts": {
+        "steps": "Here's a draft.\n\nHi Jordan, welcome!\nYou get 10 paid sick days a year, starting now. You need a doctor's note only after 3 days in a row.\nTo log a sick day:\n1. Tell your manager before your shift.\n2. In the HR application, go to [Time Off menu].\n3. Pick the dates and submit.\nAny questions, just ask.",
+        "short": "Here's a draft.\n\nHi Jordan, welcome!\nYou get 10 paid sick days a year, starting now. You need a doctor's note only if you're out more than 3 days in a row. Just let your manager know before your shift.\nAny questions, just ask."
+      },
+      "phrase": "What do you need from me to get this right?",
+      "conceptId": "context",
+      "conceptNote": "Pasting the policy gave it context. Leaving out personal data kept it safe."
+    },
+    {
+      "id": "hr-onboarding",
+      "role": "hr",
+      "time": "11:15",
+      "from": "You",
+      "subject": "Onboarding checklist for Monday's hire",
+      "body": "Note to self: a new payroll analyst starts Monday. Last time, account setup slipped to day three. Build a checklist so nothing gets missed.",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "Checklists are a strength. Give it your steps and systems, and it organizes them well. You review before using.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "new employee onboarding checklist template",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "guru",
+              "text": "You are a world-class onboarding guru.",
+              "wrong": "Flattery adds nothing. Saying you're in HR tells it who'll use the checklist."
+            },
+            {
+              "id": "hr",
+              "text": "I'm an HR generalist."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "hire",
+              "text": "A payroll analyst starts Monday, and last time account setup slipped to day three."
+            },
+            {
+              "id": "keywords",
+              "text": "new employee onboarding checklist template",
+              "wrong": "That's how you'd search. A sentence explains what went wrong last time."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "offer",
+              "text": "Here's the new hire's offer letter with her salary and home address.",
+              "wrong": "Oversharing. A checklist needs roles and systems, not her pay or address."
+            },
+            {
+              "id": "systems",
+              "text": "These are the accounts we set up: [list the applications, like email, payroll and the HR database]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "lecture",
+              "text": "Tell me about onboarding best practices.",
+              "wrong": "That asks for a lecture. Name the result: a checklist you can use Monday."
+            },
+            {
+              "id": "checklist",
+              "text": "Build a day-by-day checklist for the first week, with who owns each step."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Before Monday: HR sends a welcome email; IT creates email and payroll application logins; HR adds her to the HR database. Day 1: manager welcomes her, IT confirms every login works. Days 2–3: payroll training and policy reading. Day 5: manager check-in. Each step has one owner, so nothing waits until day three.",
+      "firstNote": "Organized, with owners. But it doesn't know her setup yet. Throw it back.",
+      "moves": [
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Happy to. Let's start with the setup itself: will she work on-site or remotely?",
+          "note": "Good: it finds the gaps with you."
+        },
+        {
+          "id": "formal",
+          "phrase": "Make it more formal.",
+          "correct": false,
+          "note": "It's an internal checklist. Tone isn't the issue; the missing details are."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll download a checklist template.",
+          "correct": false,
+          "note": "A generic template won't know your systems. Keep the conversation going."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure. First: will she work on-site or remotely?",
+          "note": "Good: one answer can change the whole list."
+        }
+      ],
+      "answers": [
+        {
+          "id": "onsite",
+          "text": "On-site at the main office"
+        },
+        {
+          "id": "remote",
+          "text": "Fully remote"
+        }
+      ],
+      "drafts": {
+        "onsite": "Here's a draft.\n\nBefore Monday\n- IT: email and payroll application logins\n- HR: add her to the HR database\n- Facilities: badge, desk, laptop\nDay 1\n- Manager: welcome and building tour\n- IT: confirm every login works\nDays 2–3\n- Payroll training\nDay 5\n- Manager check-in",
+        "remote": "Here's a draft.\n\nBefore Monday\n- IT: ship laptop by Wednesday\n- IT: email and payroll application logins\n- HR: add her to the HR database\nDay 1\n- Manager: video welcome\n- IT: confirm every login works on a call\nDays 2–3\n- Payroll training online\nDay 5\n- Manager video check-in"
+      },
+      "phrase": "I'm not sure what to ask. Interview me about my problem.",
+      "conceptId": "application",
+      "conceptNote": "Each login is a separate application. Listing them is what kept setup from slipping."
+    },
+    {
+      "id": "hr-records-update",
+      "role": "hr",
+      "time": "1:40",
+      "from": "Leah, Finance",
+      "subject": "Update 40 records for the reorg",
+      "body": "The reorg is final. Forty people move to new cost centers on the 1st. Can AI just update their records in the HR system for us?",
+      "verdict": {
+        "bucket": "not-yet",
+        "why": "A chat assistant can't log in to your HR system. That needs an agent with access. It can plan the update with you.",
+        "volatility": "volatile",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-03"
+      },
+      "searchSpeak": "bulk update employee records hr system",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "hr",
+              "text": "I'm an HR generalist who manages our HR records."
+            },
+            {
+              "id": "vague",
+              "text": "I'm just someone in the office.",
+              "wrong": "Too vague. Say you manage the records, so it plans for that."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "bulk update employee records hr system",
+              "wrong": "Keyword-speak drops the details: how many people, which change, by when."
+            },
+            {
+              "id": "reorg",
+              "text": "Forty employees move to new cost centers on the 1st, and I have to update each record in our HR system."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "columns",
+              "text": "The change list has these columns: [paste the column names only]."
+            },
+            {
+              "id": "export",
+              "text": "Here's the full export with names, salaries and home addresses.",
+              "wrong": "Oversharing. Column names are enough to plan. Never paste salaries or addresses."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "plan",
+              "text": "Give me a step-by-step plan to make and check the changes safely."
+            },
+            {
+              "id": "lecture",
+              "text": "Explain how HR databases work.",
+              "wrong": "That's a lecture. Name what you need: a plan for this update."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Here's a safe plan. 1. Check the change list: one row per person, valid cost center codes. 2. Find out whether the HR system can import a spreadsheet. 3. Test on 2 records first. 4. Run the rest. 5. Compare a fresh database export against your list. 6. Keep the old values in case you need to undo.",
+      "firstNote": "A solid plan. But it doesn't know what your system allows. Throw it back.",
+      "moves": [
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed you have edit rights and can test on a few records. Verify both. The big one: does your HR system have a bulk import option?",
+          "note": "Good: assumptions surface before you touch real records."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google how to do it.",
+          "correct": false,
+          "note": "That's the search habit. Your system's details matter; keep the conversation going."
+        },
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Maybe. It depends on one thing: does your HR system have a bulk import option?",
+          "note": "Good: forty edits by hand is worth avoiding."
+        },
+        {
+          "id": "sure",
+          "phrase": "Are you sure?",
+          "correct": false,
+          "note": "Doubt adds no information. The plan depends on your system, so ask what it needs."
+        }
+      ],
+      "answers": [
+        {
+          "id": "bulk",
+          "text": "Yes, it takes a spreadsheet upload"
+        },
+        {
+          "id": "manual",
+          "text": "No, one record at a time"
+        }
+      ],
+      "drafts": {
+        "bulk": "Here's a draft.\n\n1. Fill the system's import template from your change list.\n2. Check every cost center code is valid.\n3. Export current values as a backup.\n4. Import 2 test rows and check them.\n5. Import the other 38.\n6. Export again and compare with your list.\nLater, an agent with system access could run steps 4–6 for you.",
+        "manual": "Here's a draft.\n\n1. Sort the change list by department.\n2. Export current values as a backup.\n3. Split the 40 into 4 batches of 10.\n4. After each batch, spot-check 2 records.\n5. Tick off each row on your list.\n6. Ask a colleague to check 5 at random.\nLater, an agent with system access could make the edits for you."
+      },
+      "phrase": "Is there a simpler way?",
+      "conceptId": "agent",
+      "conceptNote": "An agent could log in and make the edits. A chat assistant can only plan them."
+    },
+    {
+      "id": "hr-candidate-ranking",
+      "role": "hr",
+      "time": "3:20",
+      "from": "Omar, Engineering",
+      "subject": "Can AI pick our best candidate?",
+      "body": "I have 12 resumes for the data engineer role and no time. Can you have AI rank them and tell me who to hire?",
+      "verdict": {
+        "bucket": "shouldnt",
+        "why": "Hiring decisions carry legal and fairness risks, and a person must own them. AI can help write fair, structured interview questions.",
+        "volatility": "stable",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-12"
+      },
+      "searchSpeak": "ai rank resumes best candidate",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "roleplay",
+              "text": "You are the hiring manager now.",
+              "wrong": "Role-play hands it a seat it can't hold. Say who you are instead."
+            },
+            {
+              "id": "hr",
+              "text": "I'm an HR generalist supporting a hiring manager."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "applicants",
+              "text": "They have 12 applicants for a data engineer role and want a fair way to compare them in interviews."
+            },
+            {
+              "id": "keywords",
+              "text": "ai rank resumes best candidate",
+              "wrong": "Search words skip the real goal: a fair way to compare people."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "skills",
+              "text": "Here are the job's must-have skills: [paste the requirements, no candidate details]."
+            },
+            {
+              "id": "resumes",
+              "text": "Here are all 12 resumes with names, ages and photos.",
+              "wrong": "Oversharing, and names, ages and photos invite bias. The questions only need the job requirements."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "decide",
+              "text": "Rank the candidates and tell us who to hire.",
+              "wrong": "That decision stays human. Ask for what AI does well: fair questions."
+            },
+            {
+              "id": "questions",
+              "text": "Write structured interview questions we can ask every candidate the same way."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Ask everyone these, in the same order: 1. Walk me through a data pipeline you built. 2. Tell me about a time data arrived broken. What did you do? 3. How do you test your work? 4. How do you explain a delay to a non-technical colleague? 5. What would you check first in a slow database query?",
+      "firstNote": "Same questions for everyone is fairer. But it doesn't know the interview format. Throw it back.",
+      "moves": [
+        {
+          "id": "harder",
+          "phrase": "Make them harder.",
+          "correct": false,
+          "note": "Difficulty isn't the issue. It doesn't know the interview format yet."
+        },
+        {
+          "id": "role",
+          "phrase": "Explain that in terms of my job as an HR generalist.",
+          "correct": true,
+          "reply": "For you, the key is consistency: same questions, same scoring guide, written notes. To fit them: is this a first-round phone screen or a final panel interview?",
+          "note": "Good: it frames the work around your responsibilities."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for interview questions.",
+          "correct": false,
+          "note": "Generic lists won't match this role. Keep the conversation going."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Just one thing: is this a first-round phone screen or a final panel interview?",
+          "note": "Good: you let it name the gap."
+        }
+      ],
+      "answers": [
+        {
+          "id": "screen",
+          "text": "First-round phone screen"
+        },
+        {
+          "id": "panel",
+          "text": "Final panel interview"
+        }
+      ],
+      "drafts": {
+        "screen": "Here's a draft.\n\nPhone screen (20 minutes, same order for everyone)\n1. Walk me through a data pipeline you built.\n2. How do you test your work?\n3. How do you explain a delay to a non-technical colleague?\nScore each answer 1–3 against the must-have skills. Take notes as you go. The hiring team decides together.",
+        "panel": "Here's a draft.\n\nPanel interview (60 minutes, one question owner each)\n1. Walk me through a data pipeline you built.\n2. Tell me about data that arrived broken. What did you do?\n3. What would you check first in a slow database query?\n4. How do you explain a delay to a non-technical colleague?\nEach panelist scores 1–3 alone, then the panel compares. People make the decision."
+      },
+      "phrase": "Explain that in terms of my job as an HR generalist.",
+      "conceptId": "model",
+      "conceptNote": "A model predicts likely text from patterns. It can't own a fair, accountable hiring decision."
+    },
+    {
+      "id": "designer-api-field",
+      "role": "designer",
+      "time": "9:05",
+      "from": "Marco, Engineering",
+      "subject": "Can't show last-login date",
+      "body": "Left a comment on the profile screen: the API doesn't return last-login, so the frontend can't show it. Can we drop it, or should I ask the backend team?",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It can explain the comment in plain words and draft your reply. Only your developers know what the backend can add.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "api doesn't return field frontend",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "pretend",
+              "text": "Pretend you're a senior developer.",
+              "wrong": "Role-play hides the real gap. Say who you are: a designer working with developers."
+            },
+            {
+              "id": "designer",
+              "text": "I'm a UX designer working with a developer team."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "comment",
+              "text": "A developer commented on my profile screen design that the API doesn't return the last-login date, so the frontend can't show it."
+            },
+            {
+              "id": "keywords",
+              "text": "api doesn't return field frontend",
+              "wrong": "Keywords drop the story. Say what happened, in a sentence."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "screen",
+              "text": "The screen shows a user's name, role and last-login date, and I'm not sure how the API, backend and database connect."
+            },
+            {
+              "id": "none",
+              "text": "Nothing. It should already know.",
+              "wrong": "It can't see your design or your team's setup. Tell it what the screen shows."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "decide",
+              "text": "Decide whether we should drop the field.",
+              "wrong": "That's a product call for you and the team. Ask it to explain and draft."
+            },
+            {
+              "id": "explain",
+              "text": "Explain what the comment means, then draft a short reply asking about our options."
+            }
+          ]
+        }
+      ],
+      "firstReply": "The database may store the last-login date, but the API (the data the backend sends to the frontend) doesn't include it. So the screen has nothing to display. Options: add the field to the API, or drop it from the design. Reply: \"Thanks! Is last-login stored? If so, how much work to add it to the API?\"",
+      "firstNote": "Clear, because you described the screen. But the reply doesn't reflect your priorities yet. Throw it back.",
+      "moves": [
+        {
+          "id": "longer",
+          "phrase": "Make it longer.",
+          "correct": false,
+          "note": "Length isn't the gap. The reply needs to know how much the field matters."
+        },
+        {
+          "id": "job",
+          "phrase": "Explain that in terms of my job as a designer.",
+          "correct": true,
+          "reply": "Think of the API as the spec sheet the frontend works from: if a field isn't on it, the screen can't show it. One question: how important is last-login to users?",
+          "note": "Good: new terms land when tied to your work."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google it.",
+          "correct": false,
+          "note": "That's the search habit. Stay in the conversation and ask the AI instead."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed the date is stored in the database. Check that with your developer. One question: how important is last-login to users?",
+          "note": "Good: you learn what to check before replying."
+        }
+      ],
+      "answers": [
+        {
+          "id": "essential",
+          "text": "Essential: users rely on it"
+        },
+        {
+          "id": "nice",
+          "text": "Nice to have, can wait"
+        }
+      ],
+      "drafts": {
+        "essential": "Here's a draft.\n\nThanks for flagging! Last-login matters here: users check it to spot unused accounts. Is it stored in the database? If so, how much work would it be to add it to the API? Happy to talk trade-offs.",
+        "nice": "Here's a draft.\n\nThanks for flagging! Last-login is nice to have, not essential. Let's drop it for this release, and I'll update the design. Could we add it to the API later if it's quick?"
+      },
+      "phrase": "Explain that in terms of my job as a designer.",
+      "conceptId": "api",
+      "conceptNote": "The API decides what data the frontend gets. No field in the API, nothing on screen."
+    },
+    {
+      "id": "designer-error-copy",
+      "role": "designer",
+      "time": "10:30",
+      "from": "Jen, Product",
+      "subject": "Card-declined message needs work",
+      "body": "Users keep emailing support about the \"Error 402\" message when a card is declined. Can you write a friendlier version for the checkout screen today?",
+      "verdict": {
+        "bucket": "can-do",
+        "why": "Short wording variations are a strength. You pick, edit and test them with users.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "card declined error message examples",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "designer",
+              "text": "I'm a UX designer working on an online checkout."
+            },
+            {
+              "id": "vague",
+              "text": "I work here.",
+              "wrong": "Too vague. Say your role so it writes the way a designer needs."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "card declined error message examples",
+              "wrong": "Search terms get you a list of examples. Describe your actual problem instead."
+            },
+            {
+              "id": "problem",
+              "text": "When a card is declined, our checkout shows \"Error 402,\" and users are confused."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "setup",
+              "text": "Users stay on the same screen and can retry or use another card, and our tone is calm and plain."
+            },
+            {
+              "id": "emails",
+              "text": "Here are three angry support emails, with names and card details.",
+              "wrong": "Never paste customer names or card details. Describe the problem instead."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "help",
+              "text": "Help.",
+              "wrong": "Too vague. Name the result: how many versions, and how long."
+            },
+            {
+              "id": "five",
+              "text": "Write five short versions of the error message, under 20 words each."
+            }
+          ]
+        }
+      ],
+      "firstReply": "1. Your card was declined. Try again or use a different card.\n2. That card didn't go through. Check the details or try another.\n3. Payment didn't work. Your cart is saved, so try another card.\n4. Your bank declined this card. Try another payment method.\n5. We couldn't charge this card. Check the number, or use another.",
+      "firstNote": "Five clear options in seconds. But which fits your users? Throw it back before you pick.",
+      "moves": [
+        {
+          "id": "interview",
+          "phrase": "I'm not sure what to ask. Interview me about my problem.",
+          "correct": true,
+          "reply": "Sure. One question first: should the message hint at why the card was declined, or stay neutral?",
+          "note": "Good: it finds the missing decision for you."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll look up examples online.",
+          "correct": false,
+          "note": "Back to searching. You'd get generic examples, not ones for your checkout."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "One thing: should the message hint at why the card was declined, or stay neutral?",
+          "note": "Good: you don't have to know what's missing."
+        },
+        {
+          "id": "longer",
+          "phrase": "Make them longer.",
+          "correct": false,
+          "note": "Error messages should be short. Length isn't what's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "neutral",
+          "text": "Stay neutral"
+        },
+        {
+          "id": "hint",
+          "text": "Hint at common reasons"
+        }
+      ],
+      "drafts": {
+        "neutral": "Here's a draft.\n\nTop pick: \"This card didn't go through. Try again or use another card.\"\nBackup: \"Payment didn't work. Your cart is saved, so try another card.\"\nTip: make \"Try again\" the main button.",
+        "hint": "Here's a draft.\n\nTop pick: \"This card was declined. Check the number and expiry date, or use another card.\"\nBackup: \"Payment didn't work. Your bank may have blocked it. Try another card.\"\nTip: link to a short help page."
+      },
+      "phrase": "I'm not sure what to ask. Interview me about my problem.",
+      "conceptId": "frontend",
+      "conceptNote": "The backend sends a code like 402. The frontend turns it into words people understand."
+    },
+    {
+      "id": "designer-interview-themes",
+      "role": "designer",
+      "time": "11:15",
+      "from": "You",
+      "subject": "Theme the user-interview notes",
+      "body": "You have notes from eight user interviews about the booking app. The team review is at 2:00, and it needs the main themes.",
+      "verdict": {
+        "bucket": "can-help",
+        "why": "It groups notes into themes fast. Remove names first, and check the themes against what you heard.",
+        "volatility": "evolving",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-06"
+      },
+      "searchSpeak": "user interview notes themes synthesis",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "expert",
+              "text": "You are a world-class UX researcher.",
+              "wrong": "Praise doesn't help it. Tell it who you are and what the themes are for."
+            },
+            {
+              "id": "designer",
+              "text": "I'm a designer preparing for a team review."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "interviews",
+              "text": "I interviewed eight users about booking appointments in our app, and I need the main themes by this afternoon."
+            },
+            {
+              "id": "keywords",
+              "text": "user interview notes themes synthesis",
+              "wrong": "Those are search terms. Tell it what you did and what you need."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "raw",
+              "text": "Here are my raw notes, with each user's name, email and quotes.",
+              "wrong": "Never paste personal data. Replace names with P1 to P8 first."
+            },
+            {
+              "id": "anon",
+              "text": "Here are my notes, with names replaced by P1 to P8: [paste anonymized notes]."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "group",
+              "text": "Group the notes into themes, with how many users mentioned each."
+            },
+            {
+              "id": "cut",
+              "text": "Tell me which features to cut.",
+              "wrong": "What to cut is your team's call. Ask for themes you can check."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Four themes:\n1. Rescheduling is hard to find (6 of 8).\n2. Confirmation emails arrive late (4 of 8).\n3. Users want text reminders (3 of 8).\n4. The calendar feels crowded on phones (3 of 8).\nP4 and P7 mostly praised how fast booking is.",
+      "firstNote": "Grouped and counted, without exposing anyone. But it doesn't know who's in the review. Throw it back.",
+      "moves": [
+        {
+          "id": "simpler",
+          "phrase": "Say it more simply.",
+          "correct": false,
+          "note": "It's already plain. What's missing is who will read it."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll search for a synthesis template.",
+          "correct": false,
+          "note": "A template is still blank. Keep going here and throw the question back."
+        },
+        {
+          "id": "questions",
+          "phrase": "Ask me 3 questions before you answer.",
+          "correct": true,
+          "reply": "Sure, starting with the most useful one: who will see these themes at the review?",
+          "note": "Good: it asks before it rewrites."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Mainly this: who will see these themes at the review?",
+          "note": "Good: it tells you what's missing."
+        }
+      ],
+      "answers": [
+        {
+          "id": "design",
+          "text": "The design team"
+        },
+        {
+          "id": "managers",
+          "text": "Managers and engineers"
+        }
+      ],
+      "drafts": {
+        "design": "Here's a draft.\n\nThemes from 8 interviews (P1 to P8):\n1. Rescheduling is hard to find (6/8). Users looked under Profile, not Bookings.\n2. Confirmation emails arrive late (4/8).\n3. Users want text reminders (3/8).\n4. Calendar feels crowded on phones (3/8).\nNext: sketch a Reschedule button on the booking card.",
+        "managers": "Here's a draft.\n\nWhat we heard from 8 users:\n1. Most can't find how to reschedule (6/8). Likely support cost.\n2. Late confirmation emails cause worry (4/8). Worth checking with engineering.\n3. Some want text reminders (3/8).\n4. The phone calendar feels crowded (3/8).\nQuestion for the room: which do we fix first?"
+      },
+      "phrase": "Ask me 3 questions before you answer.",
+      "conceptId": "context",
+      "conceptNote": "Anonymized notes were the context. Good context, without personal data, gave you real themes."
+    },
+    {
+      "id": "designer-brand-color",
+      "role": "designer",
+      "time": "1:40",
+      "from": "Sam, Brand",
+      "subject": "New brand blue on every screen",
+      "body": "Brand update: the primary blue changes from #1A5FD6 to #2348B8. Can you update it on every screen in the shared design file by Friday?",
+      "verdict": {
+        "bucket": "not-yet",
+        "why": "A chat assistant can't open your design file. That needs an agent or plugin with access. It can plan the update.",
+        "volatility": "volatile",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-03"
+      },
+      "searchSpeak": "replace color all screens design file",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "maintainer",
+              "text": "I'm a UX designer who maintains our shared design file."
+            },
+            {
+              "id": "plugin",
+              "text": "Act as a design-tool plugin.",
+              "wrong": "Role-play won't give it access to your file. Say who you are instead."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "keywords",
+              "text": "replace color all screens design file",
+              "wrong": "Keyword-speak loses the deadline and the goal. Write it as a sentence."
+            },
+            {
+              "id": "change",
+              "text": "Our primary brand blue is changing, and I need every screen in our shared design file updated by Friday."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "none",
+              "text": "Nothing. It can figure it out.",
+              "wrong": "It can't see your file. Tell it how the color is set up."
+            },
+            {
+              "id": "setup",
+              "text": "The old blue is #1A5FD6 and the new one is #2348B8, and some screens use a shared color style while others have the hex typed in."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "plan",
+              "text": "Give me a step-by-step plan to update it safely, so I don't miss any screens."
+            },
+            {
+              "id": "lecture",
+              "text": "Explain how design systems work.",
+              "wrong": "That's a lecture. Name the result you need: a plan for Friday."
+            }
+          ]
+        }
+      ],
+      "firstReply": "A plan:\n1. Change the shared color style to #2348B8. Every screen using it updates at once.\n2. Search the file for #1A5FD6 to find typed-in colors.\n3. Link those to the style, so the next change is one step.\n4. Check text contrast on the new blue.\n5. Note the change in the file's history.",
+      "firstNote": "A solid plan, though you still do the clicking. Does it fit your file? Throw it back.",
+      "moves": [
+        {
+          "id": "simpler",
+          "phrase": "Is there a simpler way?",
+          "correct": true,
+          "reply": "Possibly. If most screens use the shared style, step 1 does most of the work. One question: roughly how many screens have the blue typed in directly?",
+          "note": "Good: it looks for the shortcut."
+        },
+        {
+          "id": "formal",
+          "phrase": "Make it more formal.",
+          "correct": false,
+          "note": "Tone isn't the issue. The plan depends on how your file is built."
+        },
+        {
+          "id": "assume",
+          "phrase": "What did you assume, and what should I verify?",
+          "correct": true,
+          "reply": "I assumed most screens use a shared color style. Verify that first. One question: roughly how many screens have the blue typed in directly?",
+          "note": "Good: it surfaces the risky guess."
+        },
+        {
+          "id": "search",
+          "phrase": "Forget it, I'll search for a tutorial.",
+          "correct": false,
+          "note": "A tutorial doesn't know your file. Keep the conversation going instead."
+        }
+      ],
+      "answers": [
+        {
+          "id": "few",
+          "text": "Just a handful"
+        },
+        {
+          "id": "many",
+          "text": "Lots, I'm not sure"
+        }
+      ],
+      "drafts": {
+        "few": "Here's a draft.\n\n1. Change the shared color style to #2348B8.\n2. Search for #1A5FD6 and fix the handful by hand.\n3. Link each one to the style while you're there.\n4. Check text contrast on buttons.\nAbout an hour. Done well before Friday.",
+        "many": "Here's a draft.\n\n1. Change the shared color style to #2348B8.\n2. Ask your team whether a plugin or agent can find and replace #1A5FD6 across the file.\n3. If not, split the screens among teammates by section.\n4. Check text contrast on buttons.\nStart by Wednesday to leave time for review."
+      },
+      "phrase": "Is there a simpler way?",
+      "conceptId": "agent",
+      "conceptNote": "An agent could act inside your file. A chat assistant can only plan the steps."
+    },
+    {
+      "id": "designer-a11y-signoff",
+      "role": "designer",
+      "time": "3:20",
+      "from": "Dana, Product",
+      "subject": "Accessibility sign-off for launch",
+      "body": "We launch the new sign-up flow Monday. Can you confirm it's accessible enough to sign off? I just need a yes in the launch doc.",
+      "verdict": {
+        "bucket": "shouldnt",
+        "why": "Sign-off is your accountability call and needs testing with real tools and people. AI can list what to check.",
+        "volatility": "stable",
+        "checkedOn": "2026-12",
+        "reviewBy": "2027-12"
+      },
+      "searchSpeak": "accessibility checklist sign up form",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "expert",
+              "text": "You are an accessibility expert with perfect judgment.",
+              "wrong": "Flattery doesn't change the facts. Say who you are and what you're responsible for."
+            },
+            {
+              "id": "designer",
+              "text": "I'm the designer on our new sign-up flow."
+            }
+          ]
+        },
+        {
+          "id": "situation",
+          "options": [
+            {
+              "id": "launch",
+              "text": "We launch on Monday, and product asked me to confirm the flow is accessible enough to sign off."
+            },
+            {
+              "id": "keywords",
+              "text": "accessibility checklist sign up form",
+              "wrong": "That's search-speak. A sentence tells it about the launch and your deadline."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "options": [
+            {
+              "id": "flow",
+              "text": "The flow has three screens (email, password and confirm) and uses our standard form components: [paste component list]."
+            },
+            {
+              "id": "assume",
+              "text": "Nothing. It can assume a typical form.",
+              "wrong": "Assumptions give generic advice. Describe your screens so the checklist fits."
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "options": [
+            {
+              "id": "verdict",
+              "text": "Tell me if it's accessible enough to launch.",
+              "wrong": "That's a sign-off, and it stays with you. Ask for what to check."
+            },
+            {
+              "id": "list",
+              "text": "List what I should test before I sign off, in priority order."
+            }
+          ]
+        }
+      ],
+      "firstReply": "Priority checks:\n1. Keyboard only: can you finish sign-up without a mouse?\n2. Screen reader: are fields labeled and errors read aloud?\n3. Contrast: do text and buttons meet WCAG AA?\n4. Errors: shown in text, not just red?\n5. Zoom to 200%: does anything break?\nThese need real testing. I can't confirm the results.",
+      "firstNote": "A useful list, but it doesn't fit your time or team yet. Throw it back.",
+      "moves": [
+        {
+          "id": "sure",
+          "phrase": "Are you sure?",
+          "correct": false,
+          "note": "Doubt won't help. The list is standard; what's missing is your plan."
+        },
+        {
+          "id": "need",
+          "phrase": "What do you need from me to get this right?",
+          "correct": true,
+          "reply": "Mainly this: who can help you test before Monday?",
+          "note": "Good: it asks for what shapes the plan."
+        },
+        {
+          "id": "job",
+          "phrase": "Explain that in terms of my job as a designer.",
+          "correct": true,
+          "reply": "You own checks 3 and 4 (contrast and error text) in your design file. Checks 1, 2 and 5 need the built flow. One question: who can help you test before Monday?",
+          "note": "Good: it splits what's yours from what isn't."
+        },
+        {
+          "id": "search",
+          "phrase": "Never mind, I'll google an accessibility checklist.",
+          "correct": false,
+          "note": "A generic checklist again. Throw the question back to the AI instead."
+        }
+      ],
+      "answers": [
+        {
+          "id": "solo",
+          "text": "Only me"
+        },
+        {
+          "id": "qa",
+          "text": "Our QA tester, Lee"
+        }
+      ],
+      "drafts": {
+        "solo": "Here's a draft.\n\nYour test plan (about 2 hours):\nThursday: keyboard-only run and 200% zoom.\nFriday: screen reader run and contrast check.\nFor the launch doc: \"Tested keyboard, screen reader, contrast, zoom. Issues: [list]. Sign-off: [your decision].\"\nIf you find blockers, flag them before signing.",
+        "qa": "Here's a draft.\n\nSplit the testing:\nYou: contrast and error text, in the design file.\nLee (QA): keyboard-only, screen reader and 200% zoom on the built flow.\nMeet Friday to review results.\nFor the launch doc: \"Tested by design and QA. Issues: [list]. Sign-off: [your decision].\""
+      },
+      "phrase": "What do you need from me to get this right?",
+      "conceptId": "deployment",
+      "conceptNote": "A launch is a deployment. Checks happen before it goes live, and a person signs off."
+    }
+  ]
+}

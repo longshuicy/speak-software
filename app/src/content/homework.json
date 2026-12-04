@@ -1,0 +1,24 @@
+{
+  "projects": [
+    "a recipe-sharing website",
+    "a personal finance dashboard",
+    "an AI document assistant",
+    "a community event platform",
+    "a photo organizer"
+  ],
+  "prompt": "Act as a software developer having a planning conversation with a technically curious non-programmer. My project is [describe project]. Discuss the proposed architecture, technology stack, data storage, AI capabilities if relevant, and deployment. Introduce one decision at a time and let me respond. Do not write code or simplify every term immediately; let me interpret it and ask clarifying questions. After five exchanges, give constructive feedback on my technical vocabulary, conceptual understanding, and ability to ask useful questions. Flag unnecessary complexity and suggest simpler options.",
+  "colleagueAlternative": "Prefer a person? Ask a developer colleague for a five-exchange conversation about the same project. Ask them to introduce one decision at a time and let you paraphrase before they explain.",
+  "bringBack": [
+    "A short summary of the proposed system in your own words",
+    "Two questions you asked",
+    "One decision you clarified",
+    "One new term you learned"
+  ],
+  "checklist": [
+    "I identified the roles of the technologies mentioned.",
+    "I expressed at least two meaningful technical relationships.",
+    "I paraphrased the proposal accurately.",
+    "I asked at least one question that could change a decision.",
+    "I identified an unfamiliar term or an unnecessary component."
+  ]
+}

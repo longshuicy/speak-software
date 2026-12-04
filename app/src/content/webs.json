@@ -1,0 +1,83 @@
+{
+  "application": [
+    { "label": "Office", "items": ["Excel", "Word", "PowerPoint", "Google Docs"] },
+    { "label": "Communication", "items": ["Slack", "Zoom", "Gmail", "Teams"] },
+    { "label": "Creative", "items": ["Figma", "Photoshop", "Canva"] }
+  ],
+  "language": [
+    { "label": "General purpose", "items": ["Python", "Java", "C#", "Go"] },
+    { "label": "Web", "items": ["JavaScript", "TypeScript", "PHP"] },
+    { "label": "Data", "items": ["SQL", "R", "Julia"] },
+    { "label": "Systems", "items": ["C", "C++", "Rust"] }
+  ],
+  "library": [
+    { "label": "Python", "items": ["pandas", "NumPy", "Requests", "Matplotlib"] },
+    { "label": "JavaScript", "items": ["React", "D3.js", "Lodash", "Axios"] },
+    { "label": "AI / ML", "items": ["PyTorch", "scikit-learn", "Transformers"] }
+  ],
+  "framework": [
+    { "label": "Backend", "items": ["Django", "Flask", "Rails", "Spring", "Express"] },
+    { "label": "Frontend", "items": ["Next.js", "Angular", "Vue", "Svelte"] },
+    { "label": "Mobile", "items": ["Flutter", "React Native", "SwiftUI"] }
+  ],
+  "model": [
+    { "label": "Closed", "items": ["GPT", "Claude", "Gemini", "Grok"] },
+    { "label": "Open-weight", "items": ["Llama", "DeepSeek", "Qwen", "Mistral", "Gemma"] },
+    { "label": "Other media", "items": ["Image", "Speech", "Embedding", "Video"] }
+  ],
+  "assistant": [
+    { "label": "Chat apps", "items": ["ChatGPT", "Claude", "Gemini", "Perplexity"] },
+    { "label": "In work tools", "items": ["Microsoft Copilot", "Notion AI", "Gemini in Gmail"] },
+    { "label": "For coding", "items": ["GitHub Copilot", "Cursor", "Claude Code"] }
+  ],
+  "agent": [
+    { "label": "Coding", "items": ["Claude Code", "Codex", "Cursor agent", "Devin"] },
+    { "label": "Research", "items": ["Deep Research", "Perplexity Pro"] },
+    { "label": "Can use", "items": ["Files", "Browser", "Terminal", "APIs"] }
+  ],
+  "context": [
+    { "label": "You provide", "items": ["Uploaded files", "Pasted text", "Instructions"] },
+    { "label": "Remembered", "items": ["Chat history", "Memory", "Project settings"] },
+    { "label": "Fetched", "items": ["Web search", "Company docs", "Code files"] }
+  ],
+  "frontend": [
+    { "label": "Built with", "items": ["HTML", "CSS", "JavaScript", "React"] },
+    { "label": "You see", "items": ["Web pages", "App screens", "Forms", "Menus"] },
+    { "label": "Runs on", "items": ["Browser", "Phone", "Desktop"] }
+  ],
+  "backend": [
+    { "label": "Built with", "items": ["Django", "Node.js", "Spring", "Rails"] },
+    { "label": "Jobs", "items": ["Logins", "Payments", "Business rules", "Emails"] },
+    { "label": "Runs on", "items": ["Servers", "Cloud", "Containers"] }
+  ],
+  "api": [
+    { "label": "Examples", "items": ["Weather", "Google Maps", "Stripe", "Claude API"] },
+    { "label": "Styles", "items": ["REST", "GraphQL", "Webhooks"] },
+    { "label": "Parts", "items": ["Endpoint", "Request", "Response", "API key"] }
+  ],
+  "database": [
+    { "label": "Relational", "items": ["PostgreSQL", "MySQL", "SQLite", "SQL Server"] },
+    { "label": "Other", "items": ["MongoDB", "Redis", "Firebase"] },
+    { "label": "Stores", "items": ["Users", "Orders", "Products"] }
+  ],
+  "repository": [
+    { "label": "Hosts", "items": ["GitHub", "GitLab", "Bitbucket"] },
+    { "label": "Contains", "items": ["Code", "README", "Tests", "History"] },
+    { "label": "Around it", "items": ["Issues", "Pull requests", "Releases"] }
+  ],
+  "version-control": [
+    { "label": "Tools", "items": ["Git", "Mercurial", "SVN"] },
+    { "label": "Actions", "items": ["Commit", "Branch", "Merge", "Revert"] },
+    { "label": "Reviews", "items": ["Pull request", "Code review", "Diff"] }
+  ],
+  "cloud": [
+    { "label": "Providers", "items": ["AWS", "Google Cloud", "Azure"] },
+    { "label": "Platforms", "items": ["Vercel", "Netlify", "Cloudflare", "Heroku"] },
+    { "label": "Rents out", "items": ["Servers", "Storage", "Databases", "GPUs"] }
+  ],
+  "deployment": [
+    { "label": "Where to", "items": ["Vercel", "Netlify", "App Store", "Google Play"] },
+    { "label": "Steps", "items": ["Build", "Test", "Release", "Rollback"] },
+    { "label": "Automated by", "items": ["GitHub Actions", "CI/CD", "Docker"] }
+  ]
+}

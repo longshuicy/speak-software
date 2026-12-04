@@ -1,0 +1,594 @@
+[
+  {
+    "id": "q-tech-classify",
+    "kind": "categorize",
+    "title": "Classify each technology",
+    "instructions": "Choose what kind of technology each name is.",
+    "categories": [
+      { "id": "language", "label": "Programming language" },
+      { "id": "library", "label": "Library" },
+      { "id": "framework", "label": "Framework" },
+      { "id": "application", "label": "Application" }
+    ],
+    "items": [
+      { "id": "python", "label": "Python", "accepted": ["language"], "explanation": "Python is a programming language: the notation the instructions are written in." },
+      { "id": "pandas", "label": "pandas", "accepted": ["library"], "explanation": "pandas is a library: Python code calls it to read and analyze tables." },
+      { "id": "django", "label": "Django", "accepted": ["framework"], "explanation": "Django is a framework: it supplies the structure of a web application and calls your Python code." },
+      { "id": "excel", "label": "Excel", "accepted": ["application"], "explanation": "Excel is an application: finished software a person uses directly." }
+    ]
+  },
+  {
+    "id": "q-tech-relate",
+    "kind": "compose",
+    "title": "Describe two relationships",
+    "instructions": "Use the grammar patterns from this topic. Nothing you type is saved or sent anywhere.",
+    "prompt": "Write two sentences that connect at least two of these technologies.",
+    "wordBank": ["Python", "pandas", "Django", "Excel", "application", "is a type of", "is built using", "uses … to"],
+    "examples": [
+      "A Python application uses pandas to analyze data.",
+      "A booking application is built using Django, which is written in Python.",
+      "Excel is a type of application; pandas is a type of library."
+    ],
+    "rubric": ["Correct categories", "Meaningful relationship", "Accurate claim", "Understandable sentence"]
+  },
+  {
+    "id": "q-ai-claude",
+    "kind": "choice",
+    "title": "Model or application?",
+    "instructions": "Choose the best answer. You can retry without penalty.",
+    "questions": [
+      {
+        "id": "claude-app",
+        "prompt": "In which sentence does \"Claude\" name the application rather than the model?",
+        "options": [
+          { "id": "a", "label": "I opened Claude in my browser and uploaded a spreadsheet." },
+          { "id": "b", "label": "The support chatbot is powered by a Claude model." },
+          { "id": "c", "label": "The newer Claude model handles longer documents." }
+        ],
+        "accepted": ["a"],
+        "explanation": "You open and upload files to an application. The other two sentences talk about the model: the engine that powers products."
+      },
+      {
+        "id": "same-model",
+        "prompt": "Two assistants use the same model but give different answers to the same question. What is the most likely reason?",
+        "options": [
+          { "id": "a", "label": "One of them is secretly using a different language." },
+          { "id": "b", "label": "They supply different context and instructions and offer different tools." },
+          { "id": "c", "label": "Each assistant trains the model on every question." }
+        ],
+        "accepted": ["b"],
+        "explanation": "Same engine, different vehicles: products wrap the model with their own context, instructions and tools."
+      }
+    ]
+  },
+  {
+    "id": "q-ai-pdf",
+    "kind": "correct",
+    "title": "Correct the technical meaning",
+    "instructions": "The English is fine; the technical meaning is not. Choose the best correction.",
+    "claims": [
+      {
+        "id": "pdf",
+        "claim": "I trained the model by uploading a PDF.",
+        "options": [
+          { "id": "a", "label": "I supplied the PDF as context for this conversation." },
+          { "id": "b", "label": "I permanently taught the model my PDF." },
+          { "id": "c", "label": "I stored the PDF inside the model's database." }
+        ],
+        "accepted": ["a"],
+        "explanation": "Uploading supplies context for a response. Training changes the model itself and is done separately by the model provider.",
+        "modelCorrection": "I gave the assistant a PDF as context, so it could answer questions about it."
+      }
+    ]
+  },
+  {
+    "id": "q-arch-calculator",
+    "kind": "choice",
+    "title": "Which parts are needed?",
+    "instructions": "Choose the best answer.",
+    "questions": [
+      {
+        "id": "calc",
+        "prompt": "A tip calculator runs entirely in the browser and saves nothing. Which parts does it need?",
+        "options": [
+          { "id": "a", "label": "Frontend, backend, API and database" },
+          { "id": "b", "label": "A frontend only" },
+          { "id": "c", "label": "A database only" }
+        ],
+        "accepted": ["b"],
+        "explanation": "Nothing is shared or saved, so the frontend can do all the work. Not every application needs a backend or a database."
+      },
+      {
+        "id": "inventory",
+        "prompt": "In an online store, which part checks inventory and calculates the total?",
+        "options": [
+          { "id": "a", "label": "The frontend" },
+          { "id": "b", "label": "The API" },
+          { "id": "c", "label": "The backend" }
+        ],
+        "accepted": ["c"],
+        "explanation": "The backend applies the rules. The frontend displays the result; the API is the agreed way to ask for it."
+      }
+    ]
+  },
+  {
+    "id": "q-arch-library",
+    "kind": "compose",
+    "title": "Describe a library reservation system",
+    "instructions": "Nothing you type is saved or sent anywhere.",
+    "prompt": "Use frontend, backend, API and database to describe how a library reservation system works.",
+    "wordBank": ["frontend", "backend", "API", "database", "communicates with", "via", "retrieves", "stores", "book records", "reservations"],
+    "examples": [
+      "The frontend sends requests via an API to the backend, which retrieves book records from a database.",
+      "When a member reserves a book, the backend stores the reservation in the database."
+    ],
+    "rubric": ["Correct categories", "Meaningful relationship", "Accurate claim", "Understandable sentence"]
+  },
+  {
+    "id": "q-dep-git",
+    "kind": "correct",
+    "title": "Correct the technical meaning",
+    "instructions": "Choose the best correction.",
+    "claims": [
+      {
+        "id": "git-github",
+        "claim": "GitHub is Git.",
+        "options": [
+          { "id": "a", "label": "GitHub is the cloud where Git apps run." },
+          { "id": "b", "label": "Git is a version-control system; GitHub hosts Git repositories and supports collaboration." },
+          { "id": "c", "label": "GitHub is the programming language Git is written in." }
+        ],
+        "accepted": ["b"],
+        "explanation": "Git records changes and works on any computer. GitHub is one website that hosts Git repositories, with collaboration features on top.",
+        "modelCorrection": "Git tracks changes to our code; the repository is hosted on GitHub."
+      }
+    ]
+  },
+  {
+    "id": "q-dep-share",
+    "kind": "choice",
+    "title": "From laptop to colleagues",
+    "instructions": "Choose the best answer.",
+    "questions": [
+      {
+        "id": "laptop",
+        "prompt": "Your website works on your laptop. What is needed so colleagues can use it?",
+        "options": [
+          { "id": "a", "label": "Push the code to GitHub; then it is live." },
+          { "id": "b", "label": "Deploy it to an environment colleagues can reach, such as a hosting service." },
+          { "id": "c", "label": "Nothing: local websites are visible on the network automatically." }
+        ],
+        "accepted": ["b"],
+        "explanation": "A repository stores source code; deployment makes the software run somewhere others can reach."
+      },
+      {
+        "id": "repo-next",
+        "prompt": "Your application code is in a repository. What is still missing for people to use it?",
+        "options": [
+          { "id": "a", "label": "A deployment to a running environment" },
+          { "id": "b", "label": "A second repository" },
+          { "id": "c", "label": "A different programming language" }
+        ],
+        "accepted": ["a"],
+        "explanation": "Code on GitHub is not necessarily a running application. It still has to be deployed."
+      }
+    ]
+  },
+
+  {
+    "id": "m-odd",
+    "kind": "odd",
+    "title": "A. Classification: odd one out",
+    "instructions": "In each set, choose the item that is a different kind of technology.",
+    "sets": [
+      {
+        "id": "s1",
+        "options": [{ "id": "python", "label": "Python" }, { "id": "javascript", "label": "JavaScript" }, { "id": "postgresql", "label": "PostgreSQL" }],
+        "accepted": ["postgresql"],
+        "explanation": "PostgreSQL is a database. Python and JavaScript are programming languages."
+      },
+      {
+        "id": "s2",
+        "options": [{ "id": "react", "label": "React" }, { "id": "pandas", "label": "pandas" }, { "id": "aws", "label": "AWS" }],
+        "accepted": ["aws"],
+        "explanation": "AWS is a cloud platform. React and pandas are libraries."
+      },
+      {
+        "id": "s3",
+        "options": [{ "id": "git", "label": "Git" }, { "id": "excel", "label": "Excel" }, { "id": "github", "label": "GitHub" }],
+        "accepted": ["excel"],
+        "explanation": "Excel is an application unrelated to version control. Git and GitHub are related but distinct: a version-control system and a repository host."
+      }
+    ]
+  },
+  {
+    "id": "m-colloc",
+    "kind": "match",
+    "title": "B. Collocations",
+    "instructions": "Complete each phrase with a plausible object. Each verb has a natural partner.",
+    "left": [
+      { "id": "deploy", "label": "deploy …", "accepted": ["application"], "explanation": "We deploy an application to an environment." },
+      { "id": "query", "label": "query …", "accepted": ["database"], "explanation": "We query a database to retrieve records." },
+      { "id": "train", "label": "train …", "accepted": ["model"], "explanation": "Providers train a model on data; users usually do not." },
+      { "id": "call", "label": "call …", "accepted": ["api"], "explanation": "Software calls an API to request data or actions." },
+      { "id": "record", "label": "record changes using …", "accepted": ["git"], "explanation": "Git is the version-control system that records changes." }
+    ],
+    "right": [
+      { "id": "application", "label": "an application" },
+      { "id": "database", "label": "a database" },
+      { "id": "model", "label": "a model" },
+      { "id": "api", "label": "an API" },
+      { "id": "git", "label": "Git" }
+    ],
+    "discussion": "Query, train and call are supporting verbs, not extra core concepts. Some other pairs also work: you can call a library function or deploy a model."
+  },
+  {
+    "id": "m-correct",
+    "kind": "correct",
+    "title": "C. Correct the technical meaning",
+    "instructions": "Correct the technical meaning, not the English grammar.",
+    "claims": [
+      {
+        "id": "pg-lang",
+        "claim": "I wrote my application in PostgreSQL.",
+        "options": [
+          { "id": "a", "label": "I wrote my application in a programming language and store its data in PostgreSQL." },
+          { "id": "b", "label": "I deployed my application to PostgreSQL." },
+          { "id": "c", "label": "PostgreSQL is my application's frontend." }
+        ],
+        "accepted": ["a"],
+        "explanation": "You write code in a programming language; PostgreSQL is a database that stores data.",
+        "modelCorrection": "I wrote my application in Python and store its data in PostgreSQL."
+      },
+      {
+        "id": "report-trained",
+        "claim": "Uploading a report trained the model.",
+        "options": [
+          { "id": "a", "label": "Uploading a report deployed the model." },
+          { "id": "b", "label": "Uploading a report supplied context for the response." },
+          { "id": "c", "label": "Uploading a report created a new model." }
+        ],
+        "accepted": ["b"],
+        "explanation": "Uploading supplies context, not training. The model itself does not change.",
+        "modelCorrection": "I uploaded a report so the assistant could use it as context."
+      },
+      {
+        "id": "laptop-access",
+        "claim": "My app runs on my laptop, so everyone can access it.",
+        "options": [
+          { "id": "a", "label": "My app runs on my laptop; to share it, I need to deploy it somewhere others can reach." },
+          { "id": "b", "label": "My app runs on my laptop, so it is in the cloud." },
+          { "id": "c", "label": "My app runs on my laptop, so it is in a repository." }
+        ],
+        "accepted": ["a"],
+        "explanation": "A local app is only reachable on that computer by default. It needs a deployment or another sharing arrangement.",
+        "modelCorrection": "My app runs locally; I need to deploy it before colleagues can use it."
+      }
+    ]
+  },
+  {
+    "id": "m-reading",
+    "kind": "reading",
+    "title": "D. Reading comprehension",
+    "instructions": "Read the passage, then answer.",
+    "passage": "A team builds a booking application using JavaScript and React. Its frontend calls an API provided by a backend that stores bookings in PostgreSQL. The source code is maintained in a GitHub repository, and the application is deployed to the cloud. An AI assistant helps the team write code.",
+    "questions": [
+      {
+        "id": "roles",
+        "prompt": "Which statement correctly describes the named technologies?",
+        "options": [
+          { "id": "a", "label": "JavaScript is a language, React a UI library, PostgreSQL a database, GitHub hosts the repository." },
+          { "id": "b", "label": "React is a database, PostgreSQL is a language, GitHub runs the application." },
+          { "id": "c", "label": "JavaScript is a framework, React is the backend, GitHub is the cloud." }
+        ],
+        "accepted": ["a"],
+        "explanation": "JavaScript is a language; React is a library for building interfaces; PostgreSQL stores bookings; GitHub hosts the repository."
+      },
+      {
+        "id": "where",
+        "prompt": "Where are bookings stored?",
+        "options": [
+          { "id": "a", "label": "In the GitHub repository" },
+          { "id": "b", "label": "In PostgreSQL, used by the backend" },
+          { "id": "c", "label": "In the AI assistant" }
+        ],
+        "accepted": ["b"],
+        "explanation": "The backend stores bookings in PostgreSQL, the database. The repository holds code, not bookings."
+      },
+      {
+        "id": "assistant",
+        "prompt": "Does the AI assistant necessarily run inside the booking application?",
+        "options": [
+          { "id": "a", "label": "Yes, it is part of the deployed application." },
+          { "id": "b", "label": "No, it helps the developers write code; it need not be part of the deployed application." }
+        ],
+        "accepted": ["b"],
+        "explanation": "The assistant helps the team. Nothing in the passage says customers use AI in the booking application."
+      }
+    ]
+  },
+  {
+    "id": "m-compose",
+    "kind": "compose",
+    "title": "E. Free composition",
+    "instructions": "Nothing you type is saved or sent anywhere.",
+    "prompt": "Choose at least four words. Write two sentences that describe a plausible system, then explain the same system in everyday English.",
+    "wordBank": ["Python", "application", "API", "database", "agent", "context", "repository", "cloud"],
+    "minWords": 4,
+    "paraphrase": true,
+    "examples": [
+      "A Python application calls an API and stores results in a database. Its code is maintained in a repository and deployed to the cloud.",
+      "Everyday English: a program asks another service for information, keeps what it gets, and runs on rented computers so others can use it."
+    ],
+    "rubric": ["Correct categories", "Meaningful relationship", "Accurate claim", "Understandable sentence"]
+  },
+
+  {
+    "id": "b-flash",
+    "kind": "flashcard",
+    "title": "A. Flashcards",
+    "instructions": "Read the term. Say the definition, an analogy and an example aloud before you flip.",
+    "conceptIds": ["framework", "api", "model", "repository"]
+  },
+  {
+    "id": "b-categorize",
+    "kind": "categorize",
+    "title": "B. Categorization",
+    "instructions": "Assign each name to its category.",
+    "categories": [
+      { "id": "language", "label": "Language" },
+      { "id": "framework", "label": "Framework" },
+      { "id": "library", "label": "Library" },
+      { "id": "database", "label": "Database" },
+      { "id": "model", "label": "Model" },
+      { "id": "platform", "label": "Platform" },
+      { "id": "application", "label": "Application" }
+    ],
+    "items": [
+      { "id": "python", "label": "Python", "accepted": ["language"], "explanation": "Python is a programming language." },
+      { "id": "django", "label": "Django", "accepted": ["framework"], "explanation": "Django is a web framework for Python." },
+      { "id": "pandas", "label": "pandas", "accepted": ["library"], "explanation": "pandas is a Python library for tables." },
+      { "id": "postgresql", "label": "PostgreSQL", "accepted": ["database"], "explanation": "PostgreSQL is a database." },
+      { "id": "gpt", "label": "GPT", "accepted": ["model"], "explanation": "GPT names a family of models." },
+      { "id": "github", "label": "GitHub", "accepted": ["platform"], "explanation": "GitHub is a platform that hosts repositories." },
+      { "id": "excel", "label": "Excel", "accepted": ["application"], "explanation": "Excel is an application." }
+    ]
+  },
+  {
+    "id": "b-odd",
+    "kind": "odd",
+    "title": "C. Odd one out",
+    "instructions": "Choose the item that does not belong, then read why.",
+    "sets": [
+      {
+        "id": "s1",
+        "options": [{ "id": "python", "label": "Python" }, { "id": "php", "label": "PHP" }, { "id": "django", "label": "Django" }, { "id": "javascript", "label": "JavaScript" }],
+        "accepted": ["django"],
+        "explanation": "Django is a framework written in Python; the others are programming languages."
+      },
+      {
+        "id": "s2",
+        "options": [{ "id": "mongodb", "label": "MongoDB" }, { "id": "postgresql", "label": "PostgreSQL" }, { "id": "react", "label": "React" }, { "id": "sqlite", "label": "SQLite" }],
+        "accepted": ["react"],
+        "explanation": "React is a library for building interfaces; the others are databases."
+      },
+      {
+        "id": "s3",
+        "options": [{ "id": "gpt", "label": "GPT" }, { "id": "claude", "label": "Claude model" }, { "id": "gemini", "label": "Gemini model" }, { "id": "github", "label": "GitHub" }],
+        "accepted": ["github"],
+        "explanation": "GitHub hosts repositories; the others are AI model families."
+      }
+    ]
+  },
+  {
+    "id": "b-match",
+    "kind": "match",
+    "title": "D. Collocations",
+    "instructions": "Match each verb with its most natural object.",
+    "left": [
+      { "id": "query", "label": "query", "accepted": ["database"], "explanation": "Query a database." },
+      { "id": "deploy", "label": "deploy", "accepted": ["application"], "explanation": "Deploy an application." },
+      { "id": "call", "label": "call", "accepted": ["api"], "explanation": "Call an API." },
+      { "id": "train", "label": "train", "accepted": ["model"], "explanation": "Train a model." },
+      { "id": "render", "label": "render", "accepted": ["page"], "explanation": "Render a web page: turn code into what you see." },
+      { "id": "track", "label": "track", "accepted": ["changes"], "explanation": "Track code changes with version control." }
+    ],
+    "right": [
+      { "id": "database", "label": "a database" },
+      { "id": "application", "label": "an application" },
+      { "id": "api", "label": "an API" },
+      { "id": "model", "label": "a model" },
+      { "id": "page", "label": "a web page" },
+      { "id": "changes", "label": "code changes" }
+    ],
+    "discussion": "Other valid combinations exist: you can deploy a model, call a library function, or query an API. Discuss which ones sound natural to a developer."
+  },
+  {
+    "id": "b-builder",
+    "kind": "builder",
+    "title": "E. Grammar builder",
+    "instructions": "Choose a language, a compatible framework, a database and a destination. Watch the architecture diagram change.",
+    "patternId": "stack",
+    "followUp": "Change one slot and explain what changes. For example, switching from Python to PHP also changes which frameworks fit."
+  },
+  {
+    "id": "b-order",
+    "kind": "order",
+    "title": "F. Sentence reconstruction",
+    "instructions": "Tap the fragments in order to build the sentence. Use the arrows to move a fragment, or remove it.",
+    "fragments": [
+      { "id": "via", "text": "via an API" },
+      { "id": "backend", "text": "the backend" },
+      { "id": "frontend", "text": "The frontend" },
+      { "id": "comm", "text": "communicates with" }
+    ],
+    "accepted": [["frontend", "comm", "backend", "via"]],
+    "explanation": "The frontend communicates with the backend via an API. The API is how the request travels; the backend is who receives it.",
+    "extension": {
+      "prompt": "Now extend the sentence to include the database.",
+      "examples": ["The frontend communicates with the backend via an API. The backend retrieves records from a database."]
+    }
+  },
+  {
+    "id": "b-correct",
+    "kind": "correct",
+    "title": "G. Correct misconceptions",
+    "instructions": "Choose the best correction, then compare with the model answer.",
+    "claims": [
+      {
+        "id": "django-python",
+        "claim": "I wrote my application in Django instead of Python.",
+        "options": [
+          { "id": "a", "label": "I wrote my application in Python using the Django framework." },
+          { "id": "b", "label": "Django and Python are two competing languages." },
+          { "id": "c", "label": "Django is the database for Python." }
+        ],
+        "accepted": ["a"],
+        "explanation": "Django is a Python framework. Using Django means writing Python.",
+        "modelCorrection": "I wrote my application in Python, using Django."
+      },
+      {
+        "id": "github-live",
+        "claim": "GitHub means my app is live.",
+        "options": [
+          { "id": "a", "label": "GitHub stores my source code; the app is live only after it is deployed." },
+          { "id": "b", "label": "GitHub is a cloud server, so the app is live." },
+          { "id": "c", "label": "GitHub is the frontend of my app." }
+        ],
+        "accepted": ["a"],
+        "explanation": "A repository does not guarantee deployment.",
+        "modelCorrection": "My code is in a GitHub repository; I still need to deploy it."
+      },
+      {
+        "id": "api-db",
+        "claim": "An API is a database.",
+        "options": [
+          { "id": "a", "label": "An API is an interface for requesting data or actions; data may be stored in a database behind it." },
+          { "id": "b", "label": "An API is a smaller kind of database." },
+          { "id": "c", "label": "An API is the programming language of a database." }
+        ],
+        "accepted": ["a"],
+        "explanation": "An API is an interface, not a database.",
+        "modelCorrection": "We request data through an API; the backend retrieves it from a database."
+      }
+    ]
+  },
+  {
+    "id": "b-compose",
+    "kind": "compose",
+    "title": "H. Free composition",
+    "instructions": "Nothing you type is saved or sent anywhere.",
+    "prompt": "Use three or more of these words. Write two distinct, plausible sentences, then paraphrase them in everyday English.",
+    "wordBank": ["model", "API", "Python", "application", "database", "context"],
+    "minWords": 3,
+    "paraphrase": true,
+    "examples": [
+      "A Python application retrieves records from a database and provides them as context to an AI model.",
+      "The application calls a model through an API instead of hosting its own model.",
+      "Everyday English: the program looks up relevant records and hands them to the AI so its answer is based on them."
+    ],
+    "rubric": ["Correct categories", "Meaningful relationship", "Accurate claim", "Understandable sentence"]
+  },
+  {
+    "id": "b-expand",
+    "kind": "expand",
+    "title": "I. Sentence expansion",
+    "instructions": "Start with a simple wish. Add one part at a time, and remove anything the project does not need.",
+    "base": "I want a website",
+    "clauses": [
+      { "id": "frontend", "label": "Frontend", "text": "with a frontend where people fill in a form", "neededWhen": "Almost always: it is what people see." },
+      { "id": "backend", "label": "Backend", "text": "a backend that checks and processes submissions", "neededWhen": "When rules must be enforced or data must be shared between users." },
+      { "id": "storage", "label": "Data storage", "text": "a database that stores the responses", "neededWhen": "When information must survive after the page is closed." },
+      { "id": "ai", "label": "AI capability", "text": "a model that summarizes the responses", "neededWhen": "Only when summarizing or generating text genuinely helps." },
+      { "id": "deploy", "label": "Deployment", "text": "and I want it deployed so colleagues can use it", "neededWhen": "When anyone besides you needs to reach it." }
+    ],
+    "scenarios": [
+      { "id": "calc", "label": "A personal tip calculator only you use", "needed": ["frontend"], "explanation": "Runs in your browser and saves nothing: a frontend is enough. Even deployment is optional." },
+      { "id": "signup", "label": "An event sign-up form for your department", "needed": ["frontend", "backend", "storage", "deploy"], "explanation": "Colleagues submit from their own computers and you need to keep the list, so it needs a backend, storage and a deployment. AI is unnecessary." },
+      { "id": "feedback", "label": "A feedback form whose 500 comments are summarized each week", "needed": ["frontend", "backend", "storage", "ai", "deploy"], "explanation": "Here summarizing many comments is a real need, so an AI capability can earn its place." }
+    ]
+  },
+  {
+    "id": "b-reading",
+    "kind": "reading",
+    "title": "J. Reading comprehension / translation",
+    "instructions": "Read the passage. Explain the roles in plain English, then translate back into technical language.",
+    "passage": "A team builds a booking application using JavaScript and React. Its frontend calls an API provided by a backend that stores bookings in PostgreSQL. The source code is maintained in a GitHub repository, and the application is deployed to the cloud. An AI assistant helps the team write code.",
+    "questions": [
+      {
+        "id": "api-role",
+        "prompt": "What does the API do in this passage?",
+        "options": [
+          { "id": "a", "label": "It stores the bookings." },
+          { "id": "b", "label": "It is the agreed way for the frontend to ask the backend for things." },
+          { "id": "c", "label": "It hosts the source code." }
+        ],
+        "accepted": ["b"],
+        "explanation": "The frontend calls the API, which the backend provides. Storage is PostgreSQL's job; GitHub hosts the code."
+      },
+      {
+        "id": "cloud-role",
+        "prompt": "What does \"deployed to the cloud\" mean here?",
+        "options": [
+          { "id": "a", "label": "The code is backed up on GitHub." },
+          { "id": "b", "label": "The application runs on rented remote computers that users can reach." },
+          { "id": "c", "label": "The AI assistant wrote the code." }
+        ],
+        "accepted": ["b"],
+        "explanation": "Deployment places the running application in an environment; the cloud is that environment."
+      }
+    ],
+    "translate": {
+      "toPlain": "Explain the passage to a colleague in plain English, without technical terms.",
+      "plainExamples": ["People book appointments on a web page. When they do, the page asks a program on the team's rented computers to save the booking in an organized records system. The team keeps the code and its change history on GitHub, and an AI tool helps them write it."],
+      "toTechnical": "Now translate your plain explanation back into technical language.",
+      "technicalExamples": ["The React frontend calls an API; the backend stores bookings in PostgreSQL. The code is maintained in a GitHub repository and the application is deployed to the cloud."]
+    }
+  },
+  {
+    "id": "x-fill",
+    "kind": "fill",
+    "title": "Fill in the blanks",
+    "instructions": "Choose a word for each blank. Every word is used once.",
+    "segments": [
+      "When a user submits a form, the ",
+      { "blankId": "b1", "accepted": ["frontend"] },
+      " sends a request via an ",
+      { "blankId": "b2", "accepted": ["API"] },
+      " to the ",
+      { "blankId": "b3", "accepted": ["backend"] },
+      ", which stores the data in a ",
+      { "blankId": "b4", "accepted": ["database"] },
+      "."
+    ],
+    "wordBank": ["API", "database", "frontend", "backend"],
+    "explanation": "The frontend collects the form; the API carries the request; the backend processes it; the database keeps it."
+  },
+  {
+    "id": "x-judge",
+    "kind": "judge",
+    "title": "Does it make technical sense?",
+    "instructions": "A sentence can be grammatical but technically wrong, or correct but excessive. Judge each one.",
+    "sentences": [
+      { "id": "j1", "text": "I'm deploying my application to Python.", "accepted": ["error"], "explanation": "Category error: Python is a language, not a place where software runs." },
+      { "id": "j2", "text": "My backend retrieves records from a database.", "accepted": ["sense"], "explanation": "Makes sense: retrieving records is a backend's typical job." },
+      { "id": "j3", "text": "I'm using MongoDB as my programming language.", "accepted": ["error"], "explanation": "Category error: MongoDB is a database." },
+      { "id": "j4", "text": "I store application records in React.", "accepted": ["error"], "explanation": "Generally a misconception: React builds interfaces; records belong in storage such as a database." },
+      { "id": "j5", "text": "My frontend communicates with my backend via an API.", "accepted": ["sense"], "explanation": "Makes sense: this is the standard pattern." },
+      { "id": "j6", "text": "I'll deploy my personal tip calculator to a cluster of cloud servers.", "accepted": ["excessive"], "explanation": "Possible, but excessive: a simple personal tool rarely needs that much infrastructure." }
+    ]
+  },
+  {
+    "id": "x-translate",
+    "kind": "translate",
+    "title": "Translate in both directions",
+    "instructions": "Write your translation, then compare it with the examples. Nothing you type is saved.",
+    "pairs": [
+      { "id": "t1", "direction": "toTechnical", "source": "I want employees to fill out a form online, and I want their information saved so I can look at it later.", "examples": ["I need a web application with a frontend form, a backend to process submissions, and a database to store the records."] },
+      { "id": "t2", "direction": "toTechnical", "source": "I want people to access it online.", "examples": ["I need to deploy the application to an accessible server or hosting service."] },
+      { "id": "t3", "direction": "toTechnical", "source": "I want to be able to undo my changes.", "examples": ["I need version control, such as Git."] },
+      { "id": "t4", "direction": "toPlain", "source": "The application is currently running locally and has not been deployed.", "examples": ["It works on the developer's own computer, but nobody else can use it yet."] },
+      { "id": "t5", "direction": "toPlain", "source": "The assistant uses the uploaded policy as context.", "examples": ["The AI reads the policy you gave it while answering, but it hasn't permanently learned it."] }
+    ]
+  }
+]

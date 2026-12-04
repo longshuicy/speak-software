@@ -1,0 +1,224 @@
+[
+  {
+    "id": "tech-type",
+    "topicId": "tech",
+    "title": "A is a type of B.",
+    "segments": [
+      { "slotId": "a", "label": "technology", "roles": ["language", "library", "framework", "application"] },
+      " is a type of ",
+      { "slotId": "b", "label": "category", "roles": ["category"] },
+      "."
+    ],
+    "edges": [{ "from": "a", "to": "b", "label": "is a type of" }],
+    "sameRole": ["a", "b"],
+    "options": ["python", "pandas", "django", "excel", "react", "cat-application", "cat-language", "cat-library", "cat-framework"],
+    "examples": ["Python is a type of programming language.", "Django is a type of framework."]
+  },
+  {
+    "id": "tech-built",
+    "topicId": "tech",
+    "title": "A is built using B.",
+    "segments": [
+      { "slotId": "a", "label": "application", "roles": ["application"] },
+      " is built using ",
+      { "slotId": "b", "label": "framework", "roles": ["framework"] },
+      "."
+    ],
+    "edges": [{ "from": "a", "to": "b", "label": "built using" }],
+    "options": ["booking-app", "dashboard", "website", "django", "laravel", "fastapi", "python", "pandas"],
+    "examples": ["A booking application is built using Django.", "The website is built using Laravel."]
+  },
+  {
+    "id": "tech-uses",
+    "topicId": "tech",
+    "title": "A uses B to do C.",
+    "segments": [
+      { "slotId": "a", "label": "application", "roles": ["application"] },
+      " uses ",
+      { "slotId": "b", "label": "library", "roles": ["library"] },
+      " to ",
+      { "slotId": "c", "label": "task", "roles": ["task"] },
+      "."
+    ],
+    "edges": [
+      { "from": "a", "to": "b", "label": "uses" },
+      { "from": "b", "to": "c", "label": "to" }
+    ],
+    "options": ["booking-app", "dashboard", "pandas", "numpy", "react", "django", "excel", "task-bookings", "task-spreadsheets", "task-charts"],
+    "examples": ["A booking application uses pandas to analyze bookings.", "A sales dashboard uses NumPy to draw charts."]
+  },
+  {
+    "id": "ai-powered",
+    "topicId": "ai",
+    "title": "A is powered by B.",
+    "segments": [
+      { "slotId": "a", "label": "assistant or agent", "roles": ["assistant", "agent"] },
+      " is powered by ",
+      { "slotId": "b", "label": "model", "roles": ["model"] },
+      "."
+    ],
+    "edges": [{ "from": "a", "to": "b", "label": "powered by" }],
+    "options": ["claude-app", "chatgpt", "support-bot", "coding-agent", "gpt", "claude-model", "gemini", "info-pdf"],
+    "examples": ["ChatGPT is powered by a GPT model.", "A support chatbot is powered by a Claude model."]
+  },
+  {
+    "id": "ai-uses",
+    "topicId": "ai",
+    "title": "A uses B to do C.",
+    "segments": [
+      { "slotId": "a", "label": "assistant or agent", "roles": ["assistant", "agent"] },
+      " uses ",
+      { "slotId": "b", "label": "tool", "roles": ["tool"] },
+      " to ",
+      { "slotId": "c", "label": "task", "roles": ["task"] },
+      "."
+    ],
+    "edges": [
+      { "from": "a", "to": "b", "label": "uses" },
+      { "from": "b", "to": "c", "label": "to" }
+    ],
+    "options": ["coding-agent", "claude-app", "chatgpt", "tool-search", "tool-editor", "tool-tests", "gpt", "info-policy", "task-news", "task-edit", "task-check"],
+    "examples": ["A coding agent uses a test runner to check the code works.", "ChatGPT uses a web search tool to find recent news."]
+  },
+  {
+    "id": "ai-context",
+    "topicId": "ai",
+    "title": "A receives B as context.",
+    "segments": [
+      { "slotId": "a", "label": "model", "roles": ["model"] },
+      " receives ",
+      { "slotId": "b", "label": "information", "roles": ["information"] },
+      " as context."
+    ],
+    "edges": [{ "from": "b", "to": "a", "label": "context for" }],
+    "options": ["gpt", "claude-model", "gemini", "info-pdf", "info-question", "info-policy", "chatgpt", "tool-search"],
+    "examples": ["A Claude model receives an uploaded PDF as context.", "A GPT model receives the user's question as context."]
+  },
+  {
+    "id": "arch-via",
+    "topicId": "arch",
+    "title": "A communicates with B via C.",
+    "segments": [
+      { "slotId": "a", "label": "frontend", "roles": ["frontend"] },
+      " communicates with ",
+      { "slotId": "b", "label": "service", "roles": ["service"] },
+      " via ",
+      { "slotId": "c", "label": "interface", "roles": ["interface"] },
+      "."
+    ],
+    "edges": [
+      { "from": "a", "to": "c", "label": "calls" },
+      { "from": "c", "to": "b", "label": "requests" }
+    ],
+    "options": ["frontend", "store-site", "mobile-app", "backend", "weather-service", "api", "rest-api", "postgresql"],
+    "examples": ["The frontend communicates with the backend via an API.", "A mobile app communicates with a weather service via a REST API."]
+  },
+  {
+    "id": "arch-stores",
+    "topicId": "arch",
+    "title": "A stores B in C.",
+    "segments": [
+      { "slotId": "a", "label": "backend", "roles": ["backend"] },
+      " stores ",
+      { "slotId": "b", "label": "data", "roles": ["data"] },
+      " in ",
+      { "slotId": "c", "label": "storage", "roles": ["storage"] },
+      "."
+    ],
+    "edges": [
+      { "from": "a", "to": "b", "label": "stores" },
+      { "from": "b", "to": "c", "label": "in" }
+    ],
+    "options": ["backend", "frontend", "data-orders", "data-profiles", "data-bookings", "postgresql", "mongodb", "sqlite", "api", "react"],
+    "examples": ["The backend stores order records in PostgreSQL.", "The backend stores user profiles in MongoDB."]
+  },
+  {
+    "id": "arch-retrieves",
+    "topicId": "arch",
+    "title": "A retrieves B from C.",
+    "segments": [
+      { "slotId": "a", "label": "backend", "roles": ["backend"] },
+      " retrieves ",
+      { "slotId": "b", "label": "data", "roles": ["data"] },
+      " from ",
+      { "slotId": "c", "label": "storage", "roles": ["storage"] },
+      "."
+    ],
+    "edges": [
+      { "from": "c", "to": "b", "label": "holds" },
+      { "from": "a", "to": "c", "label": "queries" }
+    ],
+    "options": ["backend", "mobile-app", "data-orders", "data-profiles", "data-bookings", "postgresql", "mongodb", "sqlite", "api", "python"],
+    "examples": ["The backend retrieves bookings from a database such as PostgreSQL.", "The backend retrieves user profiles from SQLite."]
+  },
+  {
+    "id": "dep-maintained",
+    "topicId": "deploy",
+    "title": "A is maintained in B.",
+    "segments": [
+      { "slotId": "a", "label": "project files", "roles": ["code"] },
+      " is maintained in ",
+      { "slotId": "b", "label": "repository", "roles": ["repository"] },
+      "."
+    ],
+    "edges": [{ "from": "a", "to": "b", "label": "maintained in" }],
+    "options": ["source-code", "docs", "github-repo", "gitlab-repo", "aws", "git"],
+    "examples": ["The source code is maintained in a GitHub repository.", "The documentation is maintained in a GitLab repository."]
+  },
+  {
+    "id": "dep-runs",
+    "topicId": "deploy",
+    "title": "A runs on B.",
+    "segments": [
+      { "slotId": "a", "label": "application", "roles": ["application"] },
+      " runs on ",
+      { "slotId": "b", "label": "environment", "roles": ["environment"] },
+      "."
+    ],
+    "edges": [{ "from": "a", "to": "b", "label": "runs on" }],
+    "options": ["web-app", "website", "dashboard", "aws", "private-server", "laptop", "hosting", "github", "git"],
+    "examples": ["The web application runs on AWS.", "The website runs on my laptop, so only I can reach it."]
+  },
+  {
+    "id": "dep-deployed",
+    "topicId": "deploy",
+    "title": "A is deployed to B.",
+    "segments": [
+      { "slotId": "a", "label": "application", "roles": ["application"] },
+      " is deployed to ",
+      { "slotId": "b", "label": "environment", "roles": ["environment"] },
+      "."
+    ],
+    "edges": [{ "from": "a", "to": "b", "label": "deployed to" }],
+    "options": ["web-app", "website", "dashboard", "aws", "private-server", "hosting", "github", "python"],
+    "examples": ["The web application is deployed to AWS.", "The website is deployed to a hosting service so colleagues can visit it."]
+  },
+  {
+    "id": "stack",
+    "topicId": "mixed",
+    "title": "A web application is written in [language] using [framework], stores data in [database] and is deployed to [destination].",
+    "segments": [
+      "A web application is written in ",
+      { "slotId": "lang", "label": "language", "roles": ["language"] },
+      " using ",
+      { "slotId": "fw", "label": "framework", "roles": ["framework"] },
+      ", stores data in ",
+      { "slotId": "db", "label": "database", "roles": ["storage"] },
+      " and is deployed to ",
+      { "slotId": "env", "label": "destination", "roles": ["environment"] },
+      "."
+    ],
+    "edges": [
+      { "from": "#Web application", "to": "lang", "label": "written in" },
+      { "from": "#Web application", "to": "fw", "label": "built using" },
+      { "from": "#Web application", "to": "db", "label": "stores data in" },
+      { "from": "#Web application", "to": "env", "label": "deployed to" }
+    ],
+    "compatibility": [{ "slot": "fw", "dependsOn": "lang" }],
+    "options": ["python", "php", "django", "fastapi", "laravel", "symfony", "postgresql", "mongodb", "aws", "private-server"],
+    "examples": [
+      "A web application is written in PHP using Laravel, stores data in PostgreSQL and is deployed to a private server.",
+      "A web application is written in Python using Django, stores data in PostgreSQL and is deployed to AWS."
+    ]
+  }
+]

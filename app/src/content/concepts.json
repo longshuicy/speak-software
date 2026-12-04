@@ -1,0 +1,354 @@
+[
+  {
+    "id": "application",
+    "topicId": "tech",
+    "term": "Application",
+    "roles": ["application"],
+    "definition": "A usable program that performs tasks.",
+    "analogy": "A finished workshop product, rather than the tools used to make it.",
+    "analogyLimit": "Unlike a finished product, an application keeps changing: it is updated, fixed and extended after people start using it.",
+    "example": "Excel lets a person edit a workbook.",
+    "diagram": {
+      "nodes": [
+        { "id": "person", "label": "Person" },
+        { "id": "excel", "label": "Excel", "focus": true },
+        { "id": "workbook", "label": "Workbook" }
+      ],
+      "edges": [
+        { "from": "person", "to": "excel", "label": "uses" },
+        { "from": "excel", "to": "workbook", "label": "edits" }
+      ],
+      "alt": "A person uses Excel, the application, which edits a workbook."
+    }
+  },
+  {
+    "id": "language",
+    "topicId": "tech",
+    "term": "Programming language",
+    "roles": ["language"],
+    "definition": "A formal language for expressing computer instructions.",
+    "analogy": "A recipe notation that a cook can follow precisely.",
+    "analogyLimit": "A cook can guess what an unclear recipe means; a computer cannot. Every instruction must follow the language's rules exactly.",
+    "example": "Python can express instructions to rename files.",
+    "diagram": {
+      "nodes": [
+        { "id": "code", "label": "Python instructions", "focus": true },
+        { "id": "computer", "label": "Computer" },
+        { "id": "files", "label": "Renamed files" }
+      ],
+      "edges": [
+        { "from": "code", "to": "computer", "label": "followed by" },
+        { "from": "computer", "to": "files", "label": "produces" }
+      ],
+      "alt": "Instructions written in Python, the programming language, are followed by a computer, which produces renamed files."
+    }
+  },
+  {
+    "id": "library",
+    "topicId": "tech",
+    "term": "Library",
+    "roles": ["library"],
+    "definition": "Reusable code that a developer calls to perform tasks.",
+    "analogy": "A toolbox: pick the tool you need.",
+    "analogyLimit": "A toolbox is used by a person; a library is used by other code. You do not open pandas the way you open Excel.",
+    "example": "pandas helps Python code read and analyze tables.",
+    "diagram": {
+      "nodes": [
+        { "id": "program", "label": "Python program" },
+        { "id": "pandas", "label": "pandas library", "focus": true },
+        { "id": "analysis", "label": "Table analysis" }
+      ],
+      "edges": [
+        { "from": "program", "to": "pandas", "label": "calls" },
+        { "from": "pandas", "to": "analysis", "label": "performs" }
+      ],
+      "alt": "A Python program calls the pandas library, which performs table analysis."
+    }
+  },
+  {
+    "id": "framework",
+    "topicId": "tech",
+    "term": "Framework",
+    "roles": ["framework"],
+    "definition": "A reusable structure and conventions for building software.",
+    "analogy": "A house frame that guides the remaining construction.",
+    "analogyLimit": "A house frame is passive; a framework actively calls your code at the right moments, for example when a web page is requested.",
+    "example": "Django provides a structure for building web applications.",
+    "diagram": {
+      "nodes": [
+        { "id": "django", "label": "Django framework", "focus": true },
+        { "id": "yours", "label": "Your code" },
+        { "id": "webapp", "label": "Web app" }
+      ],
+      "edges": [
+        { "from": "django", "to": "yours", "label": "calls and guides" },
+        { "from": "yours", "to": "webapp", "label": "becomes" }
+      ],
+      "alt": "The Django framework calls and guides your code, which becomes a web app."
+    }
+  },
+  {
+    "id": "model",
+    "topicId": "ai",
+    "term": "Model / LLM",
+    "roles": ["model"],
+    "definition": "A trained computational model; an LLM (large language model) processes and generates language and code.",
+    "analogy": "An engine: it provides capability, but is not the entire vehicle.",
+    "analogyLimit": "An engine is built once; a model's abilities come from training on data, and a newer version can behave differently.",
+    "example": "A GPT model generates a summary from supplied text.",
+    "diagram": {
+      "nodes": [
+        { "id": "text", "label": "Text" },
+        { "id": "gpt", "label": "GPT model", "focus": true },
+        { "id": "summary", "label": "Summary" }
+      ],
+      "edges": [
+        { "from": "text", "to": "gpt", "label": "input" },
+        { "from": "gpt", "to": "summary", "label": "generates" }
+      ],
+      "alt": "Text is given as input to a GPT model, which generates a summary."
+    }
+  },
+  {
+    "id": "assistant",
+    "topicId": "ai",
+    "term": "AI assistant",
+    "roles": ["application", "assistant"],
+    "definition": "A user-facing application that helps with tasks using AI.",
+    "analogy": "An assistant at a desk, with a set of available resources.",
+    "analogyLimit": "A human assistant remembers you between days; an AI assistant only knows what its product chooses to store or supply as context.",
+    "example": "ChatGPT or Claude can help draft a report.",
+    "diagram": {
+      "nodes": [
+        { "id": "person", "label": "Person" },
+        { "id": "assistant", "label": "AI assistant", "focus": true },
+        { "id": "draft", "label": "Draft report" }
+      ],
+      "edges": [
+        { "from": "person", "to": "assistant", "label": "asks" },
+        { "from": "assistant", "to": "draft", "label": "helps write" }
+      ],
+      "alt": "A person asks an AI assistant, which helps write a draft report."
+    }
+  },
+  {
+    "id": "agent",
+    "topicId": "ai",
+    "term": "Agent",
+    "roles": ["agent"],
+    "definition": "An AI-enabled system that can select and perform actions toward a goal, using available tools.",
+    "analogy": "A delegated colleague who can decide which steps to take within limits.",
+    "analogyLimit": "A colleague understands unstated expectations; an agent only has the goal, tools and permissions it was given, so limits must be explicit.",
+    "example": "A coding agent reads files, edits code and runs tests.",
+    "diagram": {
+      "nodes": [
+        { "id": "goal", "label": "Goal" },
+        { "id": "agent", "label": "Agent selects steps", "focus": true },
+        { "id": "actions", "label": "Read / edit / test" }
+      ],
+      "edges": [
+        { "from": "goal", "to": "agent", "label": "given to" },
+        { "from": "agent", "to": "actions", "label": "performs" }
+      ],
+      "alt": "A goal is given to an agent, which selects steps and performs actions: read files, edit code, run tests."
+    }
+  },
+  {
+    "id": "context",
+    "topicId": "ai",
+    "term": "Context",
+    "roles": ["information"],
+    "definition": "The information available to the model for a particular response, including prompts and supplied documents.",
+    "analogy": "The papers and instructions on a colleague's desk.",
+    "analogyLimit": "The desk is cleared after each conversation: context is not permanent learning, and there is a limit to how much fits.",
+    "example": "An uploaded policy document helps an assistant answer a question about that policy.",
+    "diagram": {
+      "nodes": [
+        { "id": "input", "label": "Question + document", "focus": true },
+        { "id": "model", "label": "Model" },
+        { "id": "answer", "label": "Answer" }
+      ],
+      "edges": [
+        { "from": "input", "to": "model", "label": "supplied as context" },
+        { "from": "model", "to": "answer", "label": "generates" }
+      ],
+      "alt": "A question plus a document are supplied as context to the model, which generates an answer."
+    }
+  },
+  {
+    "id": "frontend",
+    "topicId": "arch",
+    "term": "Frontend",
+    "roles": ["frontend", "interface"],
+    "definition": "The part of an application that users see and interact with.",
+    "analogy": "The customer-facing counter and order form.",
+    "analogyLimit": "A shop counter is in one place; a frontend usually runs on each user's own device, inside their browser.",
+    "example": "An online store displays a product catalog and checkout form.",
+    "diagram": {
+      "nodes": [
+        { "id": "person", "label": "Person" },
+        { "id": "ui", "label": "Store interface", "focus": true },
+        { "id": "form", "label": "Order form" }
+      ],
+      "edges": [
+        { "from": "person", "to": "ui", "label": "browses" },
+        { "from": "ui", "to": "form", "label": "displays" }
+      ],
+      "alt": "A person browses the store interface, the frontend, which displays an order form."
+    }
+  },
+  {
+    "id": "backend",
+    "topicId": "arch",
+    "term": "Backend",
+    "roles": ["backend", "service"],
+    "definition": "The software handling requests, rules and resource access behind the interface.",
+    "analogy": "The staff processing orders behind the counter.",
+    "analogyLimit": "Backend staff can improvise; a backend only follows the rules written into it, and it may serve thousands of requests at once.",
+    "example": "The store backend checks inventory and calculates totals.",
+    "diagram": {
+      "nodes": [
+        { "id": "request", "label": "Order request" },
+        { "id": "backend", "label": "Backend", "focus": true },
+        { "id": "result", "label": "Total + availability" }
+      ],
+      "edges": [
+        { "from": "request", "to": "backend", "label": "received by" },
+        { "from": "backend", "to": "result", "label": "calculates" }
+      ],
+      "alt": "An order request is received by the backend, which calculates the total and availability."
+    }
+  },
+  {
+    "id": "api",
+    "topicId": "arch",
+    "term": "API",
+    "roles": ["interface"],
+    "definition": "A defined interface through which software requests data or actions from other software.",
+    "analogy": "A service counter with a defined menu of accepted requests.",
+    "analogyLimit": "An API is the menu and the counter, not the kitchen: it is not the backend that does the work or the database that holds the data.",
+    "example": "A weather app requests a forecast from a weather API.",
+    "diagram": {
+      "nodes": [
+        { "id": "app", "label": "Weather app" },
+        { "id": "req", "label": "API request", "focus": true },
+        { "id": "service", "label": "Weather service" }
+      ],
+      "edges": [
+        { "from": "app", "to": "req", "label": "sends" },
+        { "from": "req", "to": "service", "label": "asks for forecast" }
+      ],
+      "alt": "A weather app sends an API request, which asks the weather service for a forecast."
+    }
+  },
+  {
+    "id": "database",
+    "topicId": "arch",
+    "term": "Database",
+    "roles": ["storage"],
+    "definition": "A managed system for storing, organizing and retrieving data.",
+    "analogy": "An indexed records office, with rules for retrieving and updating records.",
+    "analogyLimit": "A records office is staffed by people; a database is software that many programs can query at the same time, very quickly.",
+    "example": "PostgreSQL stores product and order records for a shop.",
+    "diagram": {
+      "nodes": [
+        { "id": "backend", "label": "Backend" },
+        { "id": "pg", "label": "PostgreSQL", "focus": true },
+        { "id": "records", "label": "Order records" }
+      ],
+      "edges": [
+        { "from": "backend", "to": "pg", "label": "queries" },
+        { "from": "pg", "to": "records", "label": "stores" }
+      ],
+      "alt": "The backend queries PostgreSQL, the database, which stores order records."
+    }
+  },
+  {
+    "id": "repository",
+    "topicId": "deploy",
+    "term": "Repository",
+    "roles": ["repository"],
+    "definition": "A collection of project files and, typically, their version history.",
+    "analogy": "A shared project binder with its revision archive.",
+    "analogyLimit": "Putting code in a repository does not run it: a binder of plans is not the building.",
+    "example": "A GitHub repository contains a web app's code and documentation.",
+    "diagram": {
+      "nodes": [
+        { "id": "files", "label": "Code + README" },
+        { "id": "repo", "label": "Repository", "focus": true },
+        { "id": "history", "label": "Project history" }
+      ],
+      "edges": [
+        { "from": "files", "to": "repo", "label": "kept in" },
+        { "from": "repo", "to": "history", "label": "records" }
+      ],
+      "alt": "Code and a README are kept in a repository, which records the project history."
+    }
+  },
+  {
+    "id": "version-control",
+    "topicId": "deploy",
+    "term": "Version control",
+    "roles": ["tool"],
+    "definition": "A system for recording and managing changes to files.",
+    "analogy": "Document revision history, including the ability to recover earlier versions.",
+    "analogyLimit": "Unlike automatic revision history, developers usually choose when to record a change and write a message describing it.",
+    "example": "Git records changes to an application over time.",
+    "diagram": {
+      "nodes": [
+        { "id": "v1", "label": "Version 1" },
+        { "id": "git", "label": "Git records change", "focus": true },
+        { "id": "v2", "label": "Version 2" }
+      ],
+      "edges": [
+        { "from": "v1", "to": "git", "label": "edited" },
+        { "from": "git", "to": "v2", "label": "saves as" }
+      ],
+      "alt": "Version 1 is edited; Git, the version-control system, records the change and saves it as version 2."
+    }
+  },
+  {
+    "id": "cloud",
+    "topicId": "deploy",
+    "term": "Cloud",
+    "roles": ["environment"],
+    "definition": "Remotely accessible computing resources supplied through managed infrastructure.",
+    "analogy": "Renting computing equipment instead of buying and maintaining it yourself.",
+    "analogyLimit": "Cloud resources are usually billed by use and can be added or removed in minutes, unlike most rental equipment.",
+    "example": "AWS supplies servers on which a web app can run.",
+    "diagram": {
+      "nodes": [
+        { "id": "laptop", "label": "Your laptop" },
+        { "id": "network", "label": "Network" },
+        { "id": "aws", "label": "AWS server", "focus": true }
+      ],
+      "edges": [
+        { "from": "laptop", "to": "network", "label": "connects via" },
+        { "from": "network", "to": "aws", "label": "reaches" }
+      ],
+      "alt": "Your laptop connects via the network to an AWS server in the cloud."
+    }
+  },
+  {
+    "id": "deployment",
+    "topicId": "deploy",
+    "term": "Deployment",
+    "roles": ["process"],
+    "definition": "Placing software into an environment where it can operate.",
+    "analogy": "Moving a prepared exhibition into its actual display space.",
+    "analogyLimit": "Deployment can happen many times a day, and a deployed app is not necessarily public: it may only be reachable by colleagues.",
+    "example": "A tested website is deployed to a hosting service so users can visit it.",
+    "diagram": {
+      "nodes": [
+        { "id": "tested", "label": "Tested website" },
+        { "id": "deploy", "label": "Deploy", "focus": true },
+        { "id": "hosted", "label": "Hosted website" }
+      ],
+      "edges": [
+        { "from": "tested", "to": "deploy", "label": "goes through" },
+        { "from": "deploy", "to": "hosted", "label": "results in" }
+      ],
+      "alt": "A tested website goes through deployment, which results in a hosted website users can visit."
+    }
+  }
+]

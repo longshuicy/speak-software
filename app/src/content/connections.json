@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "tech",
+    "title": "Language, library, framework, application",
+    "summary": "Python supplies the language; Django supplies an application structure; pandas supplies reusable capabilities; the application is the resulting software. A language can be used without a framework. A library is typically called by your code; a framework often calls your code and guides the workflow.",
+    "nodes": [
+      { "id": "python", "label": "Python", "role": "Language: the notation every other piece is written in.", "x": 90, "y": 160 },
+      { "id": "django", "label": "Django", "role": "Framework: supplies the structure and calls your code.", "x": 310, "y": 60 },
+      { "id": "pandas", "label": "pandas", "role": "Library: tools your code calls when it needs them.", "x": 310, "y": 260 },
+      { "id": "app", "label": "Booking app", "role": "Application: the resulting software people use.", "x": 530, "y": 160 }
+    ],
+    "edges": [
+      { "from": "python", "to": "django", "label": "language for" },
+      { "from": "python", "to": "pandas", "label": "language for" },
+      { "from": "django", "to": "app", "label": "structures" },
+      { "from": "pandas", "to": "app", "label": "provides tools" }
+    ],
+    "contrasts": [
+      { "question": "Is Django an alternative to Python?", "answer": "No. Django is written in Python and used from Python. You choose a language first, then (optionally) a framework built for that language." },
+      { "question": "Library or framework: who is in charge?", "answer": "With a library, your code is in charge and calls the library. With a framework, the framework is in charge and calls your code at the right moments." },
+      { "question": "Is Excel a library?", "answer": "No. Excel is an application: a finished program people use directly. A library like pandas is used by other code, not opened by a person." },
+      { "question": "Do you always need a framework?", "answer": "No. A short Python script can rename files without any framework. Frameworks help when building larger structured software, like web applications." }
+    ],
+    "modelSentence": [
+      { "text": "A booking application", "nodeId": "app" },
+      { "text": " is written in " },
+      { "text": "Python", "nodeId": "python" },
+      { "text": ", built using " },
+      { "text": "Django", "nodeId": "django" },
+      { "text": " and uses " },
+      { "text": "pandas", "nodeId": "pandas" },
+      { "text": " to analyze bookings." }
+    ],
+    "alt": "Python is the language for both Django and pandas. Django structures the booking app; pandas provides tools to the booking app."
+  },
+  {
+    "topicId": "ai",
+    "title": "Model, assistant, agent, context",
+    "summary": "The assistant is the product you interact with; a model supplies AI capabilities; context is information supplied to the model; agent capabilities let the system select and perform actions. Products can use the same model but offer different tools and interfaces. Uploading a PDF is not by itself training.",
+    "nodes": [
+      { "id": "assistant", "label": "AI assistant", "role": "Application: the product you talk to, with its own interface and tools.", "x": 100, "y": 60 },
+      { "id": "context", "label": "Context", "role": "Information: what the model can see for this response, such as your PDF.", "x": 100, "y": 260 },
+      { "id": "model", "label": "Model", "role": "Model: the engine that generates the response.", "x": 320, "y": 160 },
+      { "id": "agent", "label": "Agent", "role": "Agent capabilities: choosing and performing steps with tools.", "x": 530, "y": 60 }
+    ],
+    "edges": [
+      { "from": "context", "to": "model", "label": "supplies" },
+      { "from": "assistant", "to": "model", "label": "uses" },
+      { "from": "model", "to": "agent", "label": "guides" },
+      { "from": "assistant", "to": "agent", "label": "may include" }
+    ],
+    "contrasts": [
+      { "question": "Is Claude a model or an application?", "answer": "Both names exist: Claude is a family of models, and Claude is also the assistant application built on them. Ask which one is meant." },
+      { "question": "Does uploading a PDF train the model?", "answer": "No. The PDF becomes context for that conversation. Training changes the model itself and happens separately, by the model provider." },
+      { "question": "Why can two assistants using the same model behave differently?", "answer": "They supply different context and instructions, connect different tools and offer different interfaces. The engine is the same; the vehicles differ." },
+      { "question": "Is every assistant an agent?", "answer": "No. An assistant that only answers is not acting on its own. Agent capabilities mean it can choose and perform steps, such as editing files." }
+    ],
+    "modelSentence": [
+      { "text": "An AI assistant", "nodeId": "assistant" },
+      { "text": " uses " },
+      { "text": "a model", "nodeId": "model" },
+      { "text": ", supplies " },
+      { "text": "a PDF as context", "nodeId": "context" },
+      { "text": " and may use " },
+      { "text": "agent capabilities", "nodeId": "agent" },
+      { "text": " to perform tasks." }
+    ],
+    "alt": "Context supplies the model. The AI assistant uses the model. The model guides the agent. The AI assistant may include agent capabilities."
+  },
+  {
+    "topicId": "arch",
+    "title": "Frontend, backend, API, database",
+    "summary": "The frontend is the interface; the backend processes requests; the API defines how software requests capabilities; the database manages stored data. An API is not a backend or a database. A browser-only calculator may need neither a backend nor a database.",
+    "nodes": [
+      { "id": "frontend", "label": "Frontend", "role": "Interface: what people see and click.", "x": 80, "y": 160 },
+      { "id": "api", "label": "API", "role": "Interface between programs: the agreed menu of requests.", "x": 233, "y": 160 },
+      { "id": "backend", "label": "Backend", "role": "Service: applies rules and handles requests.", "x": 386, "y": 160 },
+      { "id": "database", "label": "Database", "role": "Storage: keeps records so they survive and can be searched.", "x": 539, "y": 160 }
+    ],
+    "edges": [
+      { "from": "frontend", "to": "api", "label": "calls" },
+      { "from": "api", "to": "backend", "label": "requests" },
+      { "from": "backend", "to": "database", "label": "queries" }
+    ],
+    "contrasts": [
+      { "question": "Is an API the same as a backend?", "answer": "No. The API is the defined way to ask; the backend is the software that does the work behind it." },
+      { "question": "Is an API a database?", "answer": "No. An API may let you request data that happens to live in a database, but it is an interface, not storage." },
+      { "question": "Does a browser-only calculator need all four?", "answer": "No. It can be frontend only: it calculates in the browser and stores nothing shared, so it needs no backend or database." },
+      { "question": "When do you add a backend and a database?", "answer": "When several people need shared saved records, or rules must be enforced somewhere the user cannot change." }
+    ],
+    "modelSentence": [
+      { "text": "The frontend", "nodeId": "frontend" },
+      { "text": " communicates with " },
+      { "text": "the backend", "nodeId": "backend" },
+      { "text": " via " },
+      { "text": "an API", "nodeId": "api" },
+      { "text": "; the backend retrieves bookings from " },
+      { "text": "a database", "nodeId": "database" },
+      { "text": "." }
+    ],
+    "alt": "The frontend calls the API; the API passes requests to the backend; the backend queries the database."
+  },
+  {
+    "topicId": "deploy",
+    "title": "Repository, version control, cloud, deployment",
+    "summary": "A repository holds source files and history; Git tracks changes; GitHub hosts repositories. Deployment places software in an environment where it can run; cloud is one possible destination. Code on GitHub is not necessarily a running application.",
+    "nodes": [
+      { "id": "git", "label": "Git", "role": "Version control: records each change.", "x": 80, "y": 160 },
+      { "id": "repo", "label": "Repository", "role": "Repository: the files plus their history, often hosted on GitHub.", "x": 233, "y": 160 },
+      { "id": "deployment", "label": "Deployment", "role": "Process: placing the software where it can run.", "x": 386, "y": 160 },
+      { "id": "cloud", "label": "Cloud", "role": "Environment: rented remote computers where it runs.", "x": 539, "y": 160 }
+    ],
+    "edges": [
+      { "from": "git", "to": "repo", "label": "tracks" },
+      { "from": "repo", "to": "deployment", "label": "source" },
+      { "from": "deployment", "to": "cloud", "label": "to" }
+    ],
+    "contrasts": [
+      { "question": "Git or GitHub?", "answer": "Git is the version-control system that records changes. GitHub is a website that hosts Git repositories and adds collaboration features." },
+      { "question": "My code is on GitHub. Is my app live?", "answer": "Not necessarily. GitHub stores the source code. The app runs only after it is deployed to an environment people can reach." },
+      { "question": "Is the cloud the only place to deploy?", "answer": "No. You can deploy to a private server, an internal machine or a hosting service. Cloud is one common destination." },
+      { "question": "Is deploying the same as making something public?", "answer": "No. A deployment can be restricted to colleagues, a test group or one department." }
+    ],
+    "modelSentence": [
+      { "text": "The source code is maintained in " },
+      { "text": "a repository", "nodeId": "repo" },
+      { "text": " using " },
+      { "text": "Git", "nodeId": "git" },
+      { "text": ", and the application " },
+      { "text": "is deployed", "nodeId": "deployment" },
+      { "text": " to " },
+      { "text": "the cloud", "nodeId": "cloud" },
+      { "text": "." }
+    ],
+    "alt": "Git tracks the repository. The repository is the source for deployment. Deployment goes to the cloud."
+  }
+]

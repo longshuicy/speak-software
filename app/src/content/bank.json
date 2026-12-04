@@ -1,0 +1,26 @@
+{
+  "mixed": [
+    { "id": "A", "minutes": 2, "exerciseId": "m-odd" },
+    { "id": "B", "minutes": 2, "exerciseId": "m-colloc" },
+    { "id": "C", "minutes": 2, "exerciseId": "m-correct" },
+    { "id": "D", "minutes": 3, "exerciseId": "m-reading" },
+    { "id": "E", "minutes": 3, "exerciseId": "m-compose" }
+  ],
+  "bank": [
+    { "letter": "A", "exerciseId": "b-flash", "label": "Flashcards" },
+    { "letter": "B", "exerciseId": "b-categorize", "label": "Categorization" },
+    { "letter": "C", "exerciseId": "b-odd", "label": "Odd one out" },
+    { "letter": "D", "exerciseId": "b-match", "label": "Collocations" },
+    { "letter": "E", "exerciseId": "b-builder", "label": "Grammar builder" },
+    { "letter": "F", "exerciseId": "b-order", "label": "Sentence reconstruction" },
+    { "letter": "G", "exerciseId": "b-correct", "label": "Correct misconceptions" },
+    { "letter": "H", "exerciseId": "b-compose", "label": "Free composition" },
+    { "letter": "I", "exerciseId": "b-expand", "label": "Sentence expansion" },
+    { "letter": "J", "exerciseId": "b-reading", "label": "Reading and translation" }
+  ],
+  "extras": [
+    { "exerciseId": "x-fill", "label": "Fill in the blanks" },
+    { "exerciseId": "x-judge", "label": "Does it make technical sense?" },
+    { "exerciseId": "x-translate", "label": "Translate in both directions" }
+  ]
+}
